@@ -1,0 +1,4972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17966778561"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-17966778561');
+</script>
+<title>Associology — The Word Association Puzzle Game</title>
+<meta name="description" content="Associology is a word association puzzle game where you match words to themed quadrants on a circular ring. Discover hidden connections, solve clever clues, and challenge your vocabulary."/>
+<meta name="keywords" content="word game, puzzle game, word association, vocabulary game, brain teaser, word puzzle, trivia, Associology"/>
+<meta name="author" content="Associology"/>
+<meta name="google-site-verification" content="wC5VrbLHm4FxFRYNzEDFZsou06SRZC9xS7Y-RrwGrA4"/>
+<link rel="canonical" href="https://associology.net/"/>
+<meta name="robots" content="index, follow"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://associology.net/"/>
+<meta property="og:title" content="Associology — The Word Association Puzzle Game"/>
+<meta property="og:description" content="Match words to themed quadrants, discover hidden connections, and solve clever clues in this addictive word puzzle game."/>
+<meta property="og:site_name" content="Associology"/>
+<meta property="og:image" content="https://associology.net/og-image.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="675"/>
+<meta property="og:image:alt" content="Associology — The Word Association Puzzle Game"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Associology — The Word Association Puzzle Game"/>
+<meta name="twitter:description" content="Match words to themed quadrants, discover hidden connections, and solve clever clues in this addictive word puzzle game."/>
+<meta name="twitter:image" content="https://associology.net/og-image.png"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Associology",
+  "url": "https://associology.net",
+  "description": "A word association puzzle game where you match words to themed quadrants on a circular ring. Discover hidden connections, solve clever clues, and challenge your vocabulary.",
+  "applicationCategory": "Game",
+  "genre": "Word Puzzle",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires a modern web browser",
+  "image": "https://associology.net/og-image.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Associology"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+#welcome-overlay { display: none; }
+#simple-login-overlay { display: none; }
+#game-content { 
+  visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+html, body { overflow-x: hidden; }
+  :root {
+    --size: min(90vw, 420px);
+    --dark: #1a1a2e;
+    --light: #F5F6FA;
+    --success: #22c55e;
+    --accent: #6366F1;
+  }
+  
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  
+  body {
+    margin: 0;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    min-height: 100vh;
+    color: var(--dark);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px;
+    user-select: none;
+  }
+  
+  header {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 12px;
+  }
+  
+  h1 { 
+    margin: 0; 
+    font-size: 16px; 
+    font-weight: 700; 
+    color: white;
+    white-space: nowrap;
+  }
+  
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  
+  .puzzle-type-badge {
+    font-size: 20px;
+    cursor: pointer;
+    padding: 2px 8px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.15);
+    transition: background 0.2s;
+    line-height: 1.2;
+  }
+  
+  .puzzle-type-badge:hover {
+    background: rgba(255,255,255,0.25);
+  }
+  
+  .badge-tooltip {
+    position: fixed;
+    top: 50px;
+    left: 12px;
+    background: white;
+    border-radius: 10px;
+    padding: 12px 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    z-index: 1000;
+    max-width: 280px;
+    display: none;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--dark);
+  }
+  
+  .badge-tooltip.show { display: block; }
+  
+  .badge-tooltip-content strong {
+    color: var(--accent);
+  }
+  
+  .header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  
+  .help-btn, .gallery-btn, .user-btn {
+    padding: 6px 12px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  
+  .user-btn.logged-in {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  
+  .auth-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+  }
+  
+  .auth-modal.show { display: flex; }
+  
+  .auth-box {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    width: 90%;
+    max-width: 320px;
+  }
+  
+  .auth-box h2 {
+    margin: 0 0 16px 0;
+    font-size: 20px;
+    color: var(--dark);
+  }
+  
+  .auth-box input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+  
+  .auth-box button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 8px;
+  }
+  
+  .auth-box .primary-btn {
+    background: var(--accent);
+    color: white;
+  }
+  
+  .auth-box .secondary-btn {
+    background: #eee;
+    color: var(--dark);
+  }
+  
+  .auth-box .error-msg {
+    color: #dc2626;
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+  
+  .auth-box .switch-link {
+    text-align: center;
+    font-size: 13px;
+    color: #666;
+    margin-top: 8px;
+  }
+  
+  .auth-box .switch-link a {
+    color: var(--accent);
+    cursor: pointer;
+  }
+  
+  .user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+  
+  .user-info .email {
+    font-weight: 600;
+    color: var(--dark);
+    font-size: 16px;
+  }
+  
+  .user-info .stats {
+    font-size: 13px;
+    color: #666;
+  }
+  
+  .moves {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .moves .move-label {
+    opacity: 0.9;
+  }
+  
+  .moves .move-value {
+    background: rgba(255,255,255,0.25);
+    padding: 2px 10px;
+    border-radius: 12px;
+    min-width: 28px;
+    text-align: center;
+  }
+  
+  .par-indicator {
+    opacity: 0.9;
+    font-size: 13px;
+    background: rgba(255,255,255,0.15);
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+  
+  .puzzle-nav {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 8px;
+    color: white;
+  }
+
+  .nav-group {
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.12);
+    border-radius: 24px;
+    padding: 6px 8px;
+    gap: 4px;
+  }
+
+  .nav-btn {
+    padding: 10px 14px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: white;
+    font-weight: 600;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .nav-btn:hover:not(:disabled) {
+    background: rgba(255,255,255,0.25);
+    transform: scale(1.05);
+  }
+
+  .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+  .nav-divider {
+    width: 1px;
+    height: 28px;
+    background: rgba(255,255,255,0.25);
+    margin: 0 8px;
+  }
+
+  .nav-jump {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 4px;
+  }
+
+  .nav-jump label {
+    font-size: 14px;
+    color: rgba(255,255,255,0.9);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .nav-jump input {
+    width: 60px;
+    padding: 8px 10px;
+    border-radius: 14px;
+    border: 2px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.15);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .nav-jump input::placeholder {
+    color: rgba(255,255,255,0.5);
+    font-size: 13px;
+  }
+
+  .nav-jump input:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: rgba(255,255,255,0.25);
+  }
+
+  /* Hide spinner buttons on number input */
+  .nav-jump input::-webkit-outer-spin-button,
+  .nav-jump input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .nav-jump input[type=number] {
+    -moz-appearance: textfield;
+  }
+
+  .nav-jump-btn {
+    padding: 8px 12px;
+    border-radius: 14px;
+    background: var(--accent);
+    border: none;
+    color: white;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .nav-jump-btn:hover {
+    background: #5a9fd4;
+    transform: scale(1.05);
+  }
+
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  
+  .modal-overlay.show { display: flex; }
+  
+  .modal {
+    background: white;
+    border-radius: 16px;
+    max-width: 500px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+  
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    background: white;
+  }
+  
+  .modal-header h2 { margin: 0; font-size: 16px; }
+  
+  .modal-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: #f0f0f0;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .modal-body { padding: 16px; }
+  .modal-body p { margin: 0 0 12px 0; font-size: 13px; line-height: 1.5; color: #444; }
+  
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 10px;
+  }
+  
+  .search-container {
+    position: relative;
+    margin-bottom: 12px;
+  }
+  
+  .search-input {
+    width: 100%;
+    padding: 10px 36px 10px 12px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  
+  .search-input:focus {
+    border-color: var(--accent);
+  }
+  
+  .search-clear {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    border: none;
+    background: #ddd;
+    border-radius: 50%;
+    font-size: 14px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+  }
+  
+  .search-clear.show {
+    display: flex;
+  }
+  
+  .search-results-info {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 10px;
+    display: none;
+  }
+  
+  .search-results-info.show {
+    display: block;
+  }
+  
+  .gallery-item.hidden {
+    display: none;
+  }
+
+  .hint-filter {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .hint-filter-label {
+    font-size: 12px;
+    color: #666;
+    margin-right: 2px;
+  }
+
+  .hint-filter-btn {
+    padding: 4px 10px;
+    border: 1.5px solid #ddd;
+    border-radius: 16px;
+    background: #f5f5f5;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #555;
+  }
+
+  .hint-filter-btn:hover {
+    border-color: var(--accent);
+    background: #eef2ff;
+  }
+
+  .hint-filter-btn.active {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: white;
+  }
+
+  .hint-filter-btn.revealed-filter {
+    border-color: #fca5a5;
+    color: #dc2626;
+  }
+
+  .hint-filter-btn.revealed-filter:hover {
+    background: #fee2e2;
+    border-color: #dc2626;
+  }
+
+  .hint-filter-btn.revealed-filter.active {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: white;
+  }
+
+  .gallery-hint-count {
+    font-size: 9px;
+    color: #888;
+    margin-top: 3px;
+  }
+
+  .gallery-hint-count .zero-hints {
+    color: var(--success);
+    font-weight: 600;
+  }
+  
+  .search-match-info {
+    font-size: 9px;
+    color: #888;
+    margin-top: 4px;
+    font-style: italic;
+  }
+  
+  .gallery-item {
+    background: #f5f5f5;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    padding: 12px 8px;
+    cursor: pointer;
+    text-align: center;
+    position: relative;
+  }
+  
+  .gallery-item:hover { border-color: var(--accent); }
+  .gallery-item.current { border-color: var(--accent); background: #eef2ff; }
+  .gallery-item.solved { border-color: var(--success); background: #f0fdf4; }
+  
+  .gallery-title { font-size: 11px; font-weight: 600; color: var(--dark); }
+  .gallery-number { font-size: 10px; color: #888; margin-top: 3px; }
+  
+  .gallery-badge {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    font-size: 12px;
+    line-height: 1;
+  }
+  .gallery-heart {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    font-size: 12px;
+    line-height: 1;
+    color: #e11d48;
+  }
+  
+  .solved-check {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 16px;
+    height: 16px;
+    background: var(--success);
+    border-radius: 50%;
+    color: white;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .solved-banner {
+    width: 100%;
+    max-width: 440px;
+    background: var(--success);
+    color: white;
+    text-align: center;
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 8px;
+    display: none;
+  }
+  
+  .solved-banner.show {
+    display: block;
+    animation: celebrate 0.4s ease-in-out 3;
+  }
+  
+  @keyframes celebrate {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+  }
+  
+  .gamification-stats {
+    width: 100%;
+    max-width: 440px;
+    margin-bottom: 8px;
+  }
+
+  /* Inline rating - replaces modal */
+  .inline-rating {
+    display: none;
+    width: 100%;
+    max-width: 440px;
+    margin: 16px auto 12px auto;
+    padding-top: 12px;
+    border-top: 1px solid #334155;
+    text-align: center;
+  }
+  .inline-rating.show {
+    display: block;
+  }
+  .inline-rating-prompt {
+    color: #94a3b8;
+    font-size: 0.9em;
+    margin-bottom: 8px;
+  }
+  .emoji-rating {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+  }
+  .emoji-btn {
+    background: #334155;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 1.6em;
+    transition: all 0.2s ease;
+    opacity: 0.7;
+  }
+  .emoji-btn:hover {
+    opacity: 1;
+    transform: scale(1.1);
+    background: #475569;
+  }
+  .emoji-btn.selected {
+    opacity: 1;
+    border-color: #6366f1;
+    background: #4f46e5;
+    transform: scale(1.15);
+  }
+  .emoji-label {
+    font-size: 0.65em;
+    display: block;
+    margin-top: 2px;
+    color: #cbd5e1;
+  }
+  .rating-thanks {
+    color: #22c55e;
+    font-size: 0.95em;
+    margin-top: 8px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .rating-thanks.show {
+    opacity: 1;
+  }
+  
+  .gamification-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  
+  .gamification-item {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  
+  .mastery-stars {
+    background: linear-gradient(135deg, #2d2d44 0%, #1a1a2e 100%);
+    display: flex;
+    gap: 2px;
+  }
+  
+  .mastery-stars .star {
+    font-size: 20px;
+    color: #444;
+  }
+  
+  .mastery-stars .star.filled {
+    color: #ffd700;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+  }
+  
+  .par-under {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+  }
+  
+  .par-even {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: white;
+  }
+  
+  .par-over {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white;
+  }
+  
+  .par-first {
+    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+    color: white;
+  }
+  
+  .no-hint-badge {
+    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+    color: white;
+  }
+  
+  .board {
+    position: relative;
+    width: var(--size);
+    height: var(--size);
+    background: transparent;
+    border-radius: 50%;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  }
+  .board.loaded {
+    background: rgba(255,255,255,0.95);
+  }
+  
+  svg.board-svg {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  
+  .slice {
+    stroke: rgba(255,255,255,0.8);
+    stroke-width: 2;
+    fill-opacity: 0.25;
+    transition: fill-opacity 0.3s;
+  }
+  
+  .slice.correct { fill-opacity: 0.45; }
+  
+  .theme-label {
+    font: 700 14px sans-serif;
+    fill: rgba(0,0,0,0.85);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+  
+  @media (max-width: 480px) {
+    .theme-label {
+      font-size: 16px;
+      font-weight: 800;
+    }
+  }
+  
+  .drop {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    cursor: pointer;
+  }
+  
+  .drop.anchor { width: 76px; height: 76px; border-radius: 50%; }
+  .drop.bridge { width: 84px; height: 42px; border-radius: 21px; }
+  .drop.selected { background: rgba(99, 102, 241, 0.15); }
+  
+  /* Solved state - words light up */
+  .drop.solved-glow .token {
+    animation: wordGlow 2s ease-in-out infinite;
+    box-shadow: 0 0 12px rgba(34, 197, 94, 0.6);
+  }
+  
+  @keyframes wordGlow {
+    0%, 100% { box-shadow: 0 0 8px rgba(34, 197, 94, 0.4); }
+    50% { box-shadow: 0 0 18px rgba(34, 197, 94, 0.8); }
+  }
+  
+  .token {
+    padding: 10px 14px;
+    background: white;
+    border: 2px solid var(--dark);
+    border-radius: 18px;
+    font-weight: 700;
+    font-size: 11px;
+    color: var(--dark);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+  
+  .token:hover { transform: scale(1.05); }
+  
+  .token.selected {
+    background: #6366F1 !important;
+    color: white !important;
+    border-color: #6366F1 !important;
+    transform: scale(1.08);
+  }
+  
+  .token.just-swapped {
+    box-shadow: 0 0 12px 4px rgba(250, 204, 21, 0.7), 0 2px 6px rgba(0,0,0,0.1);
+    border-color: #FACC15 !important;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+
+  .token.correct {
+    background: var(--success);
+    color: white;
+    border-color: var(--success);
+  }
+
+  .buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+    justify-content: center;
+  }
+  
+  .btn {
+    padding: 10px 24px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .btn-shuffle { 
+    background: var(--accent); 
+    color: white; 
+    border-color: var(--accent);
+  }
+  .btn-shuffle:hover {
+    background: #3aa876;
+    border-color: #3aa876;
+  }
+  
+  .btn-solve { 
+    background: rgba(255,255,255,0.1); 
+    color: white; 
+  }
+  .btn-solve:hover {
+    background: rgba(255,255,255,0.2);
+    border-color: rgba(255,255,255,0.5);
+  }
+  
+  .explanations {
+    width: 100%;
+    max-width: 440px;
+    text-align: center;
+    margin-top: 8px;
+    display: none;
+  }
+  
+  .explanations.show { display: block; }
+  
+  .bridge-hint {
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    font-style: italic;
+    transition: all 0.3s ease;
+  }
+  
+  .bridge-hint.solved {
+    font-size: 15px;
+    color: rgba(255,255,255,0.95);
+    font-weight: 500;
+  }
+
+  .ring-glossary {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.85);
+    max-width: 380px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .ring-glossary-item {
+    padding: 5px 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .ring-glossary-item:last-child { border-bottom: none; }
+  .ring-glossary-word {
+    font-weight: 700;
+    color: #fff;
+    text-transform: uppercase;
+    margin-right: 6px;
+    letter-spacing: 0.3px;
+  }
+  .ring-glossary-bridge {
+    color: rgba(255,255,255,0.4);
+    margin: 0 4px;
+  }
+
+  /* Bridge tooltip */
+  .bridge-tooltip {
+    position: fixed;
+    background: white;
+    border-radius: 10px;
+    padding: 12px 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    z-index: 1000;
+    max-width: 280px;
+    text-align: center;
+    display: none;
+  }
+  
+  .bridge-tooltip.show { display: block; }
+  
+  .bridge-tooltip-word {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--success);
+    margin-bottom: 6px;
+  }
+  
+  .bridge-tooltip-meanings {
+    font-size: 12px;
+    color: #555;
+  }
+  
+  .bridge-tooltip-meanings span {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* Center circle */
+  .center-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 70px;
+    height: 70px;
+    margin-top: -35px;
+    margin-left: -35px;
+    border-radius: 50%;
+    background: white;
+    border: 3px solid var(--dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 700;
+    color: #aaa;
+    cursor: default;
+    z-index: 20;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: width 0.3s ease, height 0.3s ease, margin 0.3s ease, color 0.3s ease;
+    text-align: center;
+    line-height: 1;
+  }
+  
+  .center-circle .letter-count {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  
+  .center-circle .center-mystery {
+    font-size: 36px;
+    font-weight: 700;
+    color: #667eea;
+  }
+  
+  .center-circle .letter-label {
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+  }
+  
+  .center-circle.show {
+    color: var(--accent);
+    cursor: pointer;
+    animation: pulse 1.5s ease-in-out infinite;
+    font-size: 12px;
+    padding: 4px;
+    border-color: var(--accent);
+    border-width: 3px;
+    background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+  }
+  
+  .center-circle.guessed {
+    background: var(--success);
+    border-color: var(--success);
+    color: white;
+    animation: none;
+    cursor: default;
+    font-size: 14px;
+  }
+  
+  .center-circle.show:hover:not(.guessed) {
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2), 0 0 0 8px rgba(99, 102, 241, 0.3);
+  }
+  
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 4px 15px rgba(0,0,0,0.2), 0 0 0 0 rgba(99, 102, 241, 0.6); }
+    50% { box-shadow: 0 4px 15px rgba(0,0,0,0.2), 0 0 0 15px rgba(99, 102, 241, 0); }
+  }
+  
+  @keyframes celebrate-pop {
+    0%, 100% { box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+    50% { box-shadow: 0 4px 25px rgba(34, 197, 94, 0.6), 0 0 0 15px rgba(34, 197, 94, 0.3); }
+  }
+  
+  .center-circle.celebrate {
+    animation: celebrate-pop 0.5s ease-out;
+  }
+
+  /* Guessing mode - expanded center */
+  .center-circle.guessing-mode {
+    width: 130px;
+    height: 130px;
+    margin-top: -65px;
+    margin-left: -65px;
+    background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+    border: 3px solid var(--accent);
+    animation: none;
+    cursor: default;
+  }
+  
+  .center-circle.guessing-mode .center-input-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .center-circle.guessing-mode .center-letter-count {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .center-circle.guessing-mode .center-input {
+    width: 110px;
+    height: 32px;
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+    outline: none;
+    background: white;
+    color: var(--dark);
+    padding: 2px 4px;
+    box-sizing: border-box;
+  }
+  
+  .center-circle.guessing-mode .center-input:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+  }
+  
+  .center-circle.guessing-mode .center-input.shake {
+    animation: shake 0.4s ease;
+  }
+  
+  .center-circle.guessing-mode .center-submit {
+    margin-top: 6px;
+    padding: 4px 16px;
+    border: none;
+    border-radius: 12px;
+    background: var(--accent);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  
+  .center-circle.guessing-mode .center-submit:hover {
+    background: #4f46e5;
+  }
+  
+  /* Wrong guesses display in center */
+  .center-wrong-guesses {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: center;
+    margin-top: 4px;
+    max-width: 110px;
+  }
+  
+  .center-wrong-guess {
+    font-size: 9px;
+    color: #ef4444;
+    text-decoration: line-through;
+    font-weight: 600;
+  }
+
+  /* Hints panel below puzzle */
+  .hints-panel {
+    width: 100%;
+    max-width: 440px;
+    background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+    border: 2px solid #7dd3fc;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-top: 12px;
+    display: none;
+  }
+  
+  .hints-panel.show {
+    display: block;
+  }
+  
+  .hints-panel-header {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #0369a1;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  
+  .hints-panel-instruction {
+    font-size: 12px;
+    color: #0369a1;
+    text-align: center;
+    margin-bottom: 12px;
+    font-style: italic;
+  }
+  
+  .hints-panel .hint-progress {
+    justify-content: center;
+    margin-bottom: 8px;
+  }
+  
+  .hints-panel .hint-difficulty-labels {
+    max-width: 200px;
+    margin: 0 auto 10px;
+  }
+  
+  .hints-panel .crossword-hints {
+    margin-bottom: 12px;
+  }
+  
+  .hints-panel .crossword-hint {
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #334155;
+    display: none;
+  }
+  
+  .hints-panel .crossword-hint.revealed {
+    display: block;
+    background: white;
+    border-color: #7dd3fc;
+  }
+  
+  .hints-panel .get-hint-btn {
+    width: 100%;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  
+  .hints-panel .get-hint-btn:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+  }
+  
+  .hints-panel-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  
+  .hints-panel-buttons button {
+    flex: 1;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  
+  .hints-panel-buttons .reveal-btn {
+    background: #fecaca;
+    color: #dc2626;
+  }
+  
+  .hints-panel-buttons .reveal-btn:hover {
+    background: #fca5a5;
+  }
+
+  /* Welcome screen */
+  .welcome-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    z-index: 300;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+  }
+  
+  .welcome-overlay.hidden { display: none; }
+
+  /* Simple returning player login screen */
+  .simple-login-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    z-index: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  
+  .simple-login-overlay.hidden { display: none; }
+  
+  .simple-login-content {
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    color: white;
+  }
+  
+  .simple-login-title {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin: 0 0 8px 0;
+    background: linear-gradient(135deg, #6366F1, #8B5CF6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .simple-login-tagline {
+    font-size: 14px;
+    opacity: 0.7;
+    margin: 0 0 40px 0;
+  }
+  
+  .simple-login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+  
+  .simple-login-form input {
+    padding: 14px 18px;
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    font-size: 16px;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  
+  .simple-login-form input::placeholder {
+    color: rgba(255,255,255,0.5);
+  }
+  
+  .simple-login-form input:focus {
+    border-color: #6366F1;
+  }
+  
+  .simple-login-btn {
+    padding: 14px 32px;
+    background: linear-gradient(135deg, #6366F1, #8B5CF6);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  
+  .simple-login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+  }
+  
+  .simple-login-error {
+    color: #f87171;
+    font-size: 14px;
+    display: none;
+  }
+  
+  .simple-login-newuser {
+    margin-top: 24px;
+    font-size: 13px;
+    opacity: 0.7;
+  }
+  
+  .simple-login-newuser a {
+    color: #818CF8;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  
+  .simple-login-newuser a:hover {
+    text-decoration: underline;
+  }
+  
+  .welcome-content {
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    color: white;
+  }
+  
+  .welcome-title {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin: 0 0 4px 0;
+    background: linear-gradient(135deg, #6366F1, #8B5CF6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .welcome-tagline {
+    font-size: 13px;
+    opacity: 0.7;
+    margin: 0 0 20px 0;
+    letter-spacing: 1px;
+  }
+  
+  .welcome-board {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 1;
+    margin: 0 auto 24px;
+  }
+  
+  .welcome-board svg {
+    width: 100%;
+    height: 100%;
+  }
+  
+  .welcome-board .slice {
+    stroke: rgba(255,255,255,0.8);
+    stroke-width: 2;
+    fill-opacity: 0.5;
+  }
+  
+  .welcome-board .theme-label {
+    fill: rgba(255,255,255,0.7);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+  
+  .welcome-board .welcome-drop {
+    position: absolute;
+    background: white;
+    border-radius: 14px;
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #1a1a2e;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    z-index: 10;
+  }
+  
+  .welcome-board .center-word {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    color: #6366F1;
+    font-size: 36px;
+    font-weight: 800;
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+  }
+  
+  .welcome-instructions {
+    text-align: left;
+    background: rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+  
+  .welcome-instructions h2 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  
+  .instruction-item {
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+  
+  .instruction-item:last-child {
+    margin-bottom: 0;
+  }
+  
+  .instruction-item strong {
+    color: #a5b4fc;
+  }
+  
+  .instruction-label {
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.6;
+    margin-bottom: 4px;
+  }
+  
+  .bridge-demo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+    background: rgba(0,0,0,0.2);
+    padding: 10px 14px;
+    border-radius: 8px;
+  }
+  
+  .bridge-word-chip {
+    background: white;
+    color: #1a1a2e;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 16px;
+    font-size: 12px;
+  }
+  
+  .bridge-meanings {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  
+  .meaning-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  
+  .meaning-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  
+  .welcome-btn {
+    width: 100%;
+    padding: 16px 20px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    background: linear-gradient(135deg, #6366F1, #8B5CF6);
+    color: white;
+    margin-bottom: 16px;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  
+  .welcome-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  }
+  
+  .welcome-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    opacity: 0.5;
+  }
+  
+  .welcome-skip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+  
+  .welcome-skip:hover {
+    opacity: 0.8;
+  }
+  
+  .welcome-skip input {
+    cursor: pointer;
+  }
+
+  /* Rating modal */
+  .rating-modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 3000;
+    align-items: center;
+    justify-content: center;
+  }
+  .rating-modal.show { display: flex; }
+  .rating-content {
+    background: #1e293b;
+    border-radius: 16px;
+    padding: 24px;
+    max-width: 360px;
+    width: calc(100% - 40px);
+    text-align: center;
+  }
+  .rating-content h3 {
+    color: #fff;
+    margin: 0 0 20px 0;
+    font-size: 1.3em;
+  }
+  .rating-section {
+    margin-bottom: 24px;
+  }
+  .rating-section label {
+    color: #fff;
+    font-size: 1.1em;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 12px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  }
+  .difficulty-btns, .star-rating {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+  }
+  .difficulty-btns button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    background: #334155;
+    color: #fff;
+    cursor: pointer;
+    font-size: 0.85em;
+    transition: all 0.2s;
+  }
+  .difficulty-btns button:hover {
+    background: #475569;
+  }
+  .difficulty-btns button.selected {
+    background: #6366f1;
+  }
+  .star-rating button {
+    background: none;
+    border: none;
+    font-size: 2em;
+    cursor: pointer;
+    opacity: 0.4;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .star-rating button.active {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  .star-rating button:hover {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+  .rating-submit {
+    background: #6366f1;
+    color: #fff;
+    border: none;
+    padding: 12px 32px;
+    border-radius: 8px;
+    font-size: 1em;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .rating-submit:hover {
+    background: #4f46e5;
+  }
+  .rating-submit:disabled {
+    background: #475569;
+    cursor: not-allowed;
+  }
+  .rating-skip {
+    background: none;
+    border: none;
+    color: #64748b;
+    font-size: 0.9em;
+    cursor: pointer;
+    margin-top: 12px;
+  }
+  .rating-skip:hover {
+    color: #94a3b8;
+  }
+
+  /* Guess modal */
+  .guess-modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 200;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 20px 0;
+    overflow-y: auto;
+  }
+  
+  .guess-modal.show { display: flex; }
+  
+  .guess-modal:focus { outline: none; }
+  
+  .guess-content {
+    background: white;
+    border-radius: 16px;
+    padding: 20px 24px 24px;
+    max-width: 440px;
+    width: calc(100% - 24px);
+    margin: 0 12px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+  
+  .guess-content h3 {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+    color: var(--dark);
+  }
+  
+  .guess-content p {
+    margin: 0 0 16px 0;
+    font-size: 13px;
+    color: #666;
+  }
+  
+  .guess-btn.submit { background: var(--accent); color: white; }
+  .guess-btn.cancel { background: #eee; color: #666; }
+  .guess-btn.reveal { background: rgba(239, 68, 68, 0.15); color: #dc2626; border: 1px solid #dc2626; }
+  
+  .guess-buttons {
+    display: flex;
+    gap: 10px;
+  }
+  
+  .guess-btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  
+  .guess-input {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+    border: 3px solid #ddd;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  
+  .guess-input:focus {
+    border-color: var(--accent);
+  }
+  
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+  }
+  
+  .guess-input.shake {
+    animation: shake 0.4s ease;
+  }
+  
+  .wrong-guesses {
+    margin-bottom: 12px;
+    min-height: 20px;
+  }
+  
+  .wrong-guess {
+    display: inline-block;
+    padding: 4px 10px;
+    margin: 3px;
+    background: #fee2e2;
+    color: #dc2626;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    text-decoration: line-through;
+  }
+  
+  .theme-meanings {
+    background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+    border: 2px solid #7dd3fc;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    text-align: left;
+  }
+  
+  .theme-meanings-header {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #0369a1;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  
+  .themes-display {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  
+  .theme-display-item {
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-left-width: 4px;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+    text-align: center;
+  }
+  
+  .hint-difficulty-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #64748b;
+    margin-bottom: 6px;
+    padding: 0 4px;
+  }
+  
+  .hint-progress {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  
+  .hint-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    border: 2px solid #cbd5e1;
+    transition: all 0.3s ease;
+  }
+  
+  .hint-dot.revealed {
+    background: #0ea5e9;
+    border-color: #0284c7;
+  }
+  
+  .hint-dot.current {
+    background: #fbbf24;
+    border-color: #f59e0b;
+    animation: hintPulse 1.5s infinite;
+  }
+  
+  @keyframes hintPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+  
+  .crossword-hints {
+    margin-bottom: 12px;
+  }
+  
+  .crossword-hint {
+    padding: 10px 12px;
+    margin-bottom: 6px;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #334155;
+    display: none;
+  }
+  
+  .crossword-hint.revealed {
+    display: block;
+    background: white;
+    border-color: #7dd3fc;
+    animation: fadeIn 0.3s ease;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .crossword-hint .hint-number {
+    font-weight: 700;
+    color: #0369a1;
+    margin-right: 8px;
+  }
+  
+  .crossword-hint .hint-difficulty {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 8px;
+    float: right;
+  }
+  
+  .crossword-hint .hint-difficulty.friday { background: #fef3c7; color: #92400e; }
+  .crossword-hint .hint-difficulty.thursday { background: #fee2e2; color: #991b1b; }
+  .crossword-hint .hint-difficulty.wednesday { background: #dbeafe; color: #1e40af; }
+  .crossword-hint .hint-difficulty.tuesday { background: #dcfce7; color: #166534; }
+  
+  .get-hint-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 8px;
+    transition: all 0.2s ease;
+  }
+  
+  .get-hint-btn:hover {
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    transform: translateY(-1px);
+  }
+  
+  .get-hint-btn:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+    transform: none;
+  }
+  
+  .theme-hint-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    margin-bottom: 6px;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .theme-hint-row:last-child {
+    margin-bottom: 0;
+  }
+  
+  .theme-hint-row:hover:not(.revealed) {
+    border-color: #94a3b8;
+    background: #f1f5f9;
+  }
+  
+  .theme-hint-row.revealed {
+    cursor: default;
+    background: white;
+    border-color: #7dd3fc;
+  }
+  
+  .theme-hint-label {
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+  }
+  
+  .theme-hint-tap {
+    font-size: 11px;
+    color: #94a3b8;
+    font-style: italic;
+  }
+  
+  .theme-hint-text {
+    color: #1e3a5f;
+    font-style: italic;
+    font-size: 13px;
+  }
+
+  .guess-result {
+    text-align: center;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 12px;
+    font-weight: 700;
+  }
+  
+  .guess-result.success {
+    background: #dcfce7;
+    color: #166534;
+  }
+  
+  .guess-result.failure {
+    background: #fef2f2;
+    color: #991b1b;
+  }
+
+  /* Center word panel */
+  .center-panel {
+    width: 100%;
+    max-width: 440px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 12px;
+    display: none;
+    border: 2px solid var(--success);
+  }
+  
+  .center-panel.show { display: block; }
+  
+  .center-panel h3 {
+    margin: 0 0 10px 0;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--success);
+    text-align: center;
+  }
+  
+  .center-word-display {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--dark);
+    text-align: center;
+    margin-bottom: 12px;
+    padding: 8px;
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+    border-radius: 8px;
+  }
+  
+  .center-panel-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 12px;
+  }
+  
+  .center-panel-item:last-child { border-bottom: none; }
+  .center-panel-theme { color: #666; }
+  .center-panel-meaning { color: var(--dark); font-weight: 600; }
+  
+  .center-guess-info {
+    text-align: center;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+  
+  .center-guess-info.success {
+    background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+    color: #166534;
+  }
+  
+  .center-guess-info.failure {
+    background: #fef2f2;
+    color: #991b1b;
+  }
+  
+  .score-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 8px 14px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+  }
+  
+  .score-badge {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 12px;
+  }
+  
+  .score-badge.brilliant { background: #ede9fe; color: #7c3aed; }
+  .score-badge.sharp { background: #dbeafe; color: #2563eb; }
+  .score-badge.solid { background: #d1fae5; color: #059669; }
+  .score-badge.steady { background: #fef3c7; color: #d97706; }
+  .score-badge.pieced { background: #fed7aa; color: #c2410c; }
+  .score-badge.revealed { background: #fee2e2; color: #dc2626; }
+  
+  .score-number {
+    font-size: 14px;
+    font-weight: 600;
+    color: #64748b;
+  }
+  
+  .score-label {
+    display: none;
+  }
+  
+  .score-breakdown {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 6px;
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Associology",
+  "url": "https://associology.net",
+  "description": "A word association puzzle game where you match words to themed quadrants on a circular ring. Discover hidden connections, solve clever clues, and challenge your vocabulary.",
+  "applicationCategory": "GameApplication",
+  "genre": "Word Puzzle",
+  "operatingSystem": "Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "Associology"
+  }
+}
+</script>
+</head>
+<body>
+
+<!-- Simple Returning Player Login Screen -->
+<div class="simple-login-overlay hidden" id="simple-login-overlay">
+  <div class="simple-login-content">
+    <h1 class="simple-login-title">ASSOCIOLOGY</h1>
+    <p class="simple-login-tagline">Welcome back! Enter your email to continue.</p>
+    <div class="simple-login-form">
+      <div class="simple-login-error" id="simple-login-error"></div>
+      <input type="email" id="simple-login-email" placeholder="your@email.com" autocomplete="email" onkeydown="if(event.key==='Enter')doSimpleLogin()">
+      <button class="simple-login-btn" onclick="doSimpleLogin()">Play</button>
+    </div>
+    <p class="simple-login-newuser">New to Associology? <a onclick="showWelcomeFromSimple()">See how to play</a></p>
+  </div>
+</div>
+
+<!-- Welcome Screen -->
+<div class="welcome-overlay" id="welcome-overlay">
+  <div class="welcome-content">
+    <h1 class="welcome-title">ASSOCIOLOGY.NET</h1>
+    <p class="welcome-tagline">The Word Association Game</p>
+    
+    <!-- Ring matching actual game layout -->
+    <div class="welcome-board" id="welcome-board">
+      <svg class="board-svg" id="welcome-svg" viewBox="0 0 500 500">
+        <defs id="welcome-defs"></defs>
+        <g id="welcome-slices"></g>
+        <g id="welcome-labels"></g>
+      </svg>
+      <div class="center-word">?</div>
+    </div>
+    
+    <!-- Clear instructions -->
+    <div class="welcome-instructions">
+      <h2>How to Play</h2>
+      
+      <div class="instruction-item">
+        <div class="instruction-label">The Ring</div>
+        The ring has <strong>4 themed quadrants</strong>. Each quadrant has 2 words that belong to it.
+      </div>
+      
+      <div class="instruction-item">
+        <div class="instruction-label">Anchors vs Bridges</div>
+        <strong>4 words are "anchors"</strong> — they belong to just ONE theme.<br>
+        <strong>4 words are "bridges"</strong> — they connect TWO adjacent themes.
+        
+        <div class="bridge-demo">
+          <div class="bridge-word-chip">CROWN</div>
+          <div class="bridge-meanings">
+            <div class="meaning-line">
+              <span class="meaning-dot" style="background: #FBBF24;"></span>
+              <span>Royal headgear</span>
+            </div>
+            <div class="meaning-line">
+              <span class="meaning-dot" style="background: #1F2937;"></span>
+              <span>Promoting a piece to king</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="instruction-item">
+        <div class="instruction-label">Your Goal</div>
+        <strong>Tap two words to swap them.</strong> Arrange all 8 words correctly, then guess the mystery center word — one word that connects to all 4 themes.
+        <div style="margin-top: 8px; font-size: 12px; opacity: 0.85; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 8px;">
+          <strong>📖 Classic</strong> puzzles use dictionary words throughout.<br>
+          <strong>🌍 Cultural</strong> puzzles may include famous names, brands, or places — as the mystery word or even among the clues.
+        </div>
+      </div>
+    </div>
+    
+    <button class="welcome-btn" onclick="startPlaying()">Play</button>
+    
+    <div class="welcome-footer">
+      <label class="welcome-skip">
+        <input type="checkbox" id="skip-welcome-checkbox" />
+        <span>Don't show this again</span>
+      </label>
+      <span>72 puzzles</span>
+    </div>
+  </div>
+</div>
+
+<div id="game-content">
+<header>
+  <div class="header-left">
+    <h1 id="puzzle-title">Puzzle 1</h1>
+    <label id="preview-check" style="display:none;margin-left:10px;cursor:pointer;font-size:14px;color:#aaa;white-space:nowrap;user-select:none;">
+      <input type="checkbox" id="preview-checkbox" onchange="togglePreviewCheck()" style="cursor:pointer;width:16px;height:16px;vertical-align:middle;margin-right:4px;">
+      <span id="preview-check-label" style="vertical-align:middle;">Reviewed</span>
+    </label>
+  </div>
+  <div class="header-right">
+    <button class="user-btn" id="user-btn" onclick="openAuthModal()">Login</button>
+    <a class="gallery-btn" id="favorites-link" href="/favorites" style="display:none;text-decoration:none;">Favorites</a>
+    <button class="gallery-btn" onclick="openGallery()">Gallery</button>
+    <button class="help-btn" onclick="openHelp()">How to Play</button>
+  </div>
+</header>
+
+<div class="auth-modal" id="auth-modal">
+  <div class="auth-box" id="auth-box">
+    <div id="auth-email-form">
+      <h2>Enter Your Email</h2>
+      <p style="color: #888; font-size: 0.9rem; margin-bottom: 15px;">Enter your email to start playing. No password needed.</p>
+      <div class="error-msg" id="auth-error" style="display:none"></div>
+      <input type="email" id="auth-email" placeholder="your@email.com" autocomplete="email" onkeydown="if(event.key==='Enter')doEmailAuth()">
+      <button class="primary-btn" onclick="doEmailAuth()">Continue</button>
+    </div>
+    <div id="auth-user-info" style="display:none">
+      <h2>Your Account</h2>
+      <div class="user-info">
+        <div class="email" id="display-email"></div>
+        <div class="stats" id="display-stats"></div>
+      </div>
+      <button class="secondary-btn" onclick="doLogout()">Logout</button>
+      <button class="secondary-btn" onclick="closeAuthModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="badge-tooltip" id="badge-tooltip">
+  <div class="badge-tooltip-content" id="badge-tooltip-content"></div>
+</div>
+
+<nav class="puzzle-nav">
+  <div class="nav-group">
+    <button class="nav-btn" id="prev-btn" onclick="prevPuzzle()">←</button>
+    <button class="nav-btn" id="next-btn" onclick="nextPuzzle()">→</button>
+  </div>
+</nav>
+
+<div class="preview-banner" id="preview-banner" style="display: none; background: linear-gradient(135deg, #0ea5e9, #6366f1); color: white; padding: 12px 20px; text-align: center; font-weight: 600; position: fixed; top: 0; left: 0; right: 0; z-index: 1000;">
+  <span>🧪 TEST PREVIEW - This puzzle is not yet published</span>
+  <button id="approve-preview-btn" onclick="approvePreviewPuzzle()" style="margin-left: 20px; background: #22c55e; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-weight: 600; cursor: pointer;">✓ Approve & Publish</button>
+</div>
+<div class="solved-banner" id="solved-banner">
+  🎉 Stage 1 solved in <span id="final-moves">0</span> moves! <strong>Tap the center</strong> to guess the word...
+</div>
+<div class="gamification-stats" id="gamification-stats" style="display: none;"></div>
+
+<div class="inline-rating" id="inline-rating">
+  <div class="inline-rating-prompt">How was this puzzle?</div>
+  <div class="emoji-rating">
+    <button class="emoji-btn" onclick="submitEmojiRating(1)" title="Meh">
+      😐<span class="emoji-label">Meh</span>
+    </button>
+    <button class="emoji-btn" onclick="submitEmojiRating(2)" title="Okay">
+      🙂<span class="emoji-label">Okay</span>
+    </button>
+    <button class="emoji-btn" onclick="submitEmojiRating(3)" title="Fun">
+      😊<span class="emoji-label">Fun</span>
+    </button>
+    <button class="emoji-btn" onclick="submitEmojiRating(4)" title="Loved it">
+      🤩<span class="emoji-label">Loved it</span>
+    </button>
+  </div>
+  <div class="rating-thanks" id="rating-thanks">Thanks for the feedback!</div>
+</div>
+
+<div class="board" id="board">
+  <svg class="board-svg" id="svg" viewBox="0 0 500 500">
+    <g id="slices"></g>
+    <g id="labels"></g>
+  </svg>
+  <div class="center-circle" id="center-circle" onclick="openGuessModal()"><span class="center-mystery">?</span></div>
+</div>
+
+<div class="buttons" id="game-buttons">
+  <button class="btn btn-solve" onclick="solve()">Reveal</button>
+</div>
+
+<div class="buttons" id="replay-buttons" style="display: none;">
+  <button class="btn btn-shuffle" onclick="playAgain()">Play Again</button>
+</div>
+
+<div class="explanations" id="explanations">
+  <div class="bridge-hint" id="bridge-hint" style="display:none;">Tap any word to see its meaning</div>
+  <div class="ring-glossary" id="ring-glossary"></div>
+</div>
+
+<div class="hints-panel" id="hints-panel">
+  <div class="hints-panel-header">Crossword Clues</div>
+  <div class="hints-panel-instruction">Tap ring words to see meanings — they may help!</div>
+  <div class="hint-progress" id="hints-progress"></div>
+  <div class="hint-difficulty-labels"><span>Harder</span><span>Easier</span></div>
+  <div class="crossword-hints" id="hints-container"></div>
+  <button class="get-hint-btn" id="panel-hint-btn">Get Hint (4 remaining)</button>
+  <div class="hints-panel-buttons">
+    <button class="reveal-btn" onclick="revealAnswer()">Show Answer</button>
+  </div>
+</div>
+
+<div class="bridge-tooltip" id="bridge-tooltip">
+  <div class="bridge-tooltip-word" id="tooltip-word"></div>
+  <div class="bridge-tooltip-meanings" id="tooltip-meanings"></div>
+</div>
+
+<div class="center-panel" id="center-panel">
+  <h3>✨ Center Word</h3>
+  <div class="center-word-display" id="center-word-display"></div>
+  <div id="center-word-note" style="display:none;font-style:italic;color:#888;font-size:0.85rem;margin-top:2px;"></div>
+  <div id="center-panel-list"></div>
+</div>
+
+<div class="guess-modal" id="guess-modal" tabindex="-1">
+  <div class="guess-content">
+    <h3>Mystery Center Word</h3>
+    <p id="guess-subtitle">What single word connects ALL of these?</p>
+    <div class="theme-meanings" id="theme-meanings"></div>
+    <div class="wrong-guesses" id="wrong-guesses"></div>
+    <input type="text" class="guess-input" id="guess-input" placeholder="Type your answer..." autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <div class="guess-buttons">
+      <button class="guess-btn cancel" onclick="closeGuessModal()">Cancel</button>
+      <button class="guess-btn reveal" onclick="revealFromModal()">Reveal</button>
+      <button class="guess-btn submit" onclick="submitGuess()">Submit</button>
+    </div>
+  </div>
+</div>
+
+<div class="rating-modal" id="rating-modal">
+  <div class="rating-content">
+    <h3>Rate This Puzzle</h3>
+    <div class="rating-section">
+      <label>How difficult was it?</label>
+      <div class="difficulty-btns">
+        <button onclick="selectDifficulty(1)">Easy</button>
+        <button onclick="selectDifficulty(2)">Medium</button>
+        <button onclick="selectDifficulty(3)">Hard</button>
+        <button onclick="selectDifficulty(4)">Very Hard</button>
+      </div>
+    </div>
+    <div class="rating-section">
+      <label>How much did you enjoy it?</label>
+      <div class="star-rating" id="star-rating">
+        <button onclick="selectEnjoyment(1)">⭐</button>
+        <button onclick="selectEnjoyment(2)">⭐</button>
+        <button onclick="selectEnjoyment(3)">⭐</button>
+        <button onclick="selectEnjoyment(4)">⭐</button>
+        <button onclick="selectEnjoyment(5)">⭐</button>
+      </div>
+    </div>
+    <div class="rating-section beta-only" id="beta-comment-section" style="display:none;">
+      <label>Any thoughts on this puzzle?</label>
+      <textarea id="beta-comment" placeholder="What worked, what didn't, confusing clues, favorite moments..." style="width:100%;min-height:80px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.05);color:white;padding:10px;font-size:14px;resize:vertical;font-family:inherit;box-sizing:border-box;"></textarea>
+    </div>
+    <button class="rating-submit" id="rating-submit" onclick="submitRating()" disabled>Submit Rating</button>
+    <br>
+    <button class="rating-skip" onclick="closeRatingModal()">Skip</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="help-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>How to Play</h2>
+      <button class="modal-close" onclick="closeHelp()">×</button>
+    </div>
+    <div class="modal-body">
+      <p><strong>Stage 1 — Arrange the Ring</strong></p>
+      <p>Place 8 words around the ring so each belongs to its correct theme(s). <strong>Anchors</strong> (inside quadrants) belong to ONE theme. <strong>Bridges</strong> (on boundaries) belong to TWO adjacent themes.</p>
+      <p>Tap two words to swap them. Bridges show split coloring as you solve — only the half inside a completed quadrant turns green.</p>
+      <p><strong>Stage 2 — Find the Center Word</strong></p>
+      <p>Once all words are placed, tap the center to enter guessing mode. The center expands so you can type your answer directly into it.</p>
+      <p>The mystery word connects ALL 4 themes through different meanings. For example, if the themes were MEDIA, PRINTING, WEIGHTS, and LAUNDRY, the center word might be PRESS (the press corps / a printing press / bench press / press a shirt).</p>
+      <p><strong>Use the ring words!</strong> Tap any word on the ring to see how it connects to its theme(s) — this may help you find the center word.</p>
+      <p><strong>Need more help?</strong> Use the "Get Hint" button below the puzzle to reveal crossword-style clues, progressing from harder to easier. Use fewer hints for a better score!</p>
+      <p>You have <strong>4 attempts</strong> to guess the correct word. Good luck!</p>
+      <p><strong>📖 Classic</strong> puzzles use dictionary words throughout.<br>
+      <strong>🌍 Cultural</strong> puzzles may include famous names, brands, or places — as the mystery word or even among the clues.</p>
+      <hr style="margin: 16px 0; border: none; border-top: 1px solid #ddd;">
+      <p style="margin-bottom: 8px;"><strong>Reset Progress</strong></p>
+      <p style="font-size: 11px; color: #666; margin-bottom: 10px;">Start over from scratch — this will clear all solved puzzles.</p>
+      <button onclick="resetProgress()" style="padding: 8px 16px; background: #ef4444; color: white; border: none; border-radius: 8px; font-weight: 600; font-size: 12px; cursor: pointer;">Reset All Progress</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="gallery-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Puzzle Gallery</h2>
+      <button class="modal-close" onclick="closeGallery()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="search-container">
+        <input type="text" class="search-input" id="gallery-search" placeholder="Search by #, title, or any word..." autocomplete="off" oninput="filterGallery()">
+        <button class="search-clear" id="search-clear" onclick="clearSearch()">×</button>
+      </div>
+      <div class="hint-filter" id="hint-filter">
+        <span class="hint-filter-label">Filter:</span>
+        <button class="hint-filter-btn active" data-hint="all" onclick="setHintFilter('all')">All</button>
+        <button class="hint-filter-btn" data-hint="0" onclick="setHintFilter(0)">0 hints</button>
+        <button class="hint-filter-btn" data-hint="1" onclick="setHintFilter(1)">1</button>
+        <button class="hint-filter-btn" data-hint="2" onclick="setHintFilter(2)">2</button>
+        <button class="hint-filter-btn" data-hint="3" onclick="setHintFilter(3)">3</button>
+        <button class="hint-filter-btn" data-hint="4" onclick="setHintFilter(4)">4</button>
+        <button class="hint-filter-btn revealed-filter" data-hint="revealed" onclick="setHintFilter('revealed')">Revealed</button>
+      </div>
+      <div class="search-results-info" id="search-results-info"></div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </div>
+  </div>
+</div>
+</div><!-- end game-content -->
+
+<script src="puzzle_db.js"></script>
+<script src="draft_puzzle.js"></script>
+<script>
+
+// BRANDING CONFIGURATION
+const BRANDS = {
+  associology: {
+    name: 'ASSOCIOLOGY',
+    tagline: 'The Word Association Game',
+    title: 'Associology'
+  },
+  feather: {
+    name: 'WORDS OF A FEATHER',
+    tagline: 'Find the flock',
+    title: 'Words of a Feather'
+  }
+};
+
+// Detect brand from domain or URL parameter (for preview)
+function detectBrand() {
+  const params = new URLSearchParams(window.location.search);
+  const brandParam = params.get('brand');
+  if (brandParam && BRANDS[brandParam]) return brandParam;
+  
+  const host = window.location.hostname.toLowerCase();
+  if (host.includes('wordsofafeather')) return 'feather';
+  return 'associology';
+}
+
+const CURRENT_BRAND = detectBrand();
+const BRAND = BRANDS[CURRENT_BRAND];
+
+// Apply branding on load
+document.addEventListener('DOMContentLoaded', function() {
+  document.title = BRAND.title;
+  const welcomeTitle = document.querySelector('.welcome-title');
+  const welcomeTagline = document.querySelector('.welcome-tagline');
+  const simpleLoginTitle = document.querySelector('.simple-login-title');
+  const simpleLoginNewuser = document.querySelector('.simple-login-newuser');
+  if (welcomeTitle) welcomeTitle.textContent = BRAND.name;
+  if (welcomeTagline) welcomeTagline.textContent = BRAND.tagline;
+  if (simpleLoginTitle) simpleLoginTitle.textContent = BRAND.name;
+  if (simpleLoginNewuser) simpleLoginNewuser.innerHTML = 'New to ' + BRAND.title + '? <a onclick="showWelcomeFromSimple()">See how to play</a>';
+});
+
+// Add draft puzzle to the array if it exists (for testing new puzzles)
+if (typeof DRAFT_PUZZLE !== 'undefined' && DRAFT_PUZZLE !== null) {
+  console.log('[Draft Mode] Loading draft puzzle for testing:', DRAFT_PUZZLE.title);
+  PUZZLES.push(DRAFT_PUZZLE);
+}
+
+// Check for preview puzzle from dashboard (for testing generated puzzles)
+var isTestPreviewMode = window.location.search.includes('preview=true');
+var isCollectionMode = new URLSearchParams(window.location.search).get('collection') !== null;
+var previewPuzzle = null;
+// If URL has a specific puzzle ID, don't load stored preview puzzle (Curate Play button)
+var hasUrlPuzzleParam = new URLSearchParams(window.location.search).get('puzzle') !== null;
+if (isTestPreviewMode && !hasUrlPuzzleParam) {
+  try {
+    var stored = localStorage.getItem('previewPuzzle');
+    console.log('[Preview Mode] isTestPreviewMode:', isTestPreviewMode, 'stored:', stored ? 'found' : 'not found');
+    if (stored) {
+      previewPuzzle = JSON.parse(stored);
+      console.log('[Preview Mode] Loading test puzzle:', previewPuzzle.title);
+      // Show preview banner
+      document.addEventListener('DOMContentLoaded', function() {
+        var banner = document.getElementById('preview-banner');
+        if (banner) {
+          banner.style.display = 'block';
+          document.body.style.paddingTop = '50px';
+        }
+      });
+    }
+  } catch(e) {
+    console.error('[Preview Mode] Failed to load preview puzzle:', e);
+  }
+}
+
+async function approvePreviewPuzzle() {
+  if (!previewPuzzle) {
+    alert('No puzzle to approve');
+    return;
+  }
+  
+  var bannerBtn = document.getElementById('approve-preview-btn');
+  var panelBtn = document.getElementById('panel-approve-btn');
+  if (bannerBtn) { bannerBtn.textContent = 'Approving...'; bannerBtn.disabled = true; }
+  if (panelBtn) { panelBtn.textContent = 'Approving...'; panelBtn.disabled = true; }
+  
+  try {
+    var response = await fetch('/api/approve-puzzle', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ puzzle: previewPuzzle })
+    });
+    
+    var result = await response.json();
+    
+    if (!response.ok) {
+      throw new Error(result.error || 'Failed to approve puzzle');
+    }
+    
+    localStorage.removeItem('previewPuzzle');
+    localStorage.removeItem('dashboardGeneratedPuzzle');
+    
+    var banner = document.getElementById('preview-banner');
+    if (banner) {
+      banner.innerHTML = '<span>Puzzle #' + previewPuzzle.id + ' approved and saved! Republish to make it live.</span>';
+      banner.style.background = 'linear-gradient(135deg, #16a34a, #15803d)';
+    }
+    
+    if (panelBtn) {
+      panelBtn.textContent = 'Approved & Saved!';
+      panelBtn.style.background = '#16a34a';
+      panelBtn.style.cursor = 'default';
+      var panelHint = document.getElementById('panel-approve-hint');
+      if (panelHint) panelHint.textContent = 'Puzzle added to puzzle_db.js. Republish to make it live.';
+    }
+    
+  } catch (error) {
+    alert('Error: ' + error.message);
+    if (bannerBtn) { bannerBtn.textContent = 'Approve & Publish'; bannerBtn.disabled = false; }
+    if (panelBtn) { panelBtn.textContent = 'Approve & Save to Database'; panelBtn.disabled = false; }
+  }
+}
+
+let currentPuzzleIdx = 0;
+let currentPuzzle = null;
+let grid = {};
+let selected = null;
+let moves = 0;
+let solved = false;
+let solvedPuzzles = {};
+let centerGuessed = false;
+let revealedHints = [];
+let guessAttempts = 0;
+let maxAttempts = 4;
+let analyticsTracked = false;
+let currentUser = null;
+let serverProgress = [];
+
+var pendingPlayAfterAuth = false;
+
+function openAuthModal(defaultToRegister) {
+  var modal = document.getElementById('auth-modal');
+  modal.classList.add('show');
+  if (currentUser) {
+    showUserInfo();
+  } else {
+    if (defaultToRegister) {
+      pendingPlayAfterAuth = true;
+    }
+    showEmailForm();
+  }
+}
+
+function closeAuthModal() {
+  if (!currentUser && window.location.protocol !== 'file:') return;
+  document.getElementById('auth-modal').classList.remove('show');
+  document.getElementById('auth-error').style.display = 'none';
+  document.getElementById('auth-email').value = '';
+}
+
+function showEmailForm() {
+  document.getElementById('auth-email-form').style.display = 'block';
+  document.getElementById('auth-user-info').style.display = 'none';
+}
+
+function showUserInfo() {
+  document.getElementById('auth-email-form').style.display = 'none';
+  document.getElementById('auth-user-info').style.display = 'block';
+  document.getElementById('display-email').textContent = currentUser.email;
+  document.getElementById('display-stats').textContent = 'Puzzles completed: ' + Object.keys(solvedPuzzles).length;
+}
+
+function updateUserButton() {
+  var btn = document.getElementById('user-btn');
+  var favLink = document.getElementById('favorites-link');
+  if (currentUser) {
+    var emailDisplay = currentUser.email.split('@')[0];
+    btn.textContent = emailDisplay;
+    btn.classList.add('logged-in');
+    if (favLink) favLink.style.display = '';
+  } else {
+    btn.textContent = 'Login';
+    btn.classList.remove('logged-in');
+    if (favLink) favLink.style.display = 'none';
+  }
+}
+
+async function doEmailAuth() {
+  var email = document.getElementById('auth-email').value.trim();
+  
+  if (!email) {
+    document.getElementById('auth-error').textContent = 'Please enter your email';
+    document.getElementById('auth-error').style.display = 'block';
+    return;
+  }
+  
+  try {
+    var res = await fetch('/api/auth', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email })
+    });
+    
+    if (res.ok) {
+      currentUser = await res.json();
+      if (currentUser.isNew && typeof gtag === 'function') {
+        gtag('event', 'conversion', { 'send_to': 'AW-17966778561/3o82COby1YAcEMGRnfdC', 'value': 1.0, 'currency': 'USD' });
+      }
+      updateUserButton();
+      await loadServerProgress();
+      await syncLocalProgressToServer();
+      closeAuthModal();
+      if (pendingPlayAfterAuth) {
+        pendingPlayAfterAuth = false;
+        document.getElementById('welcome-overlay').classList.add('hidden');
+        document.getElementById('welcome-overlay').style.display = 'none';
+        document.getElementById('game-content').style.visibility = 'visible';
+        
+        // Jump to last puzzle if available
+        if (currentUser.lastPuzzleId) {
+          var idx = PUZZLES.findIndex(function(p) { return p.id === currentUser.lastPuzzleId; });
+          if (idx >= 0) {
+            loadPuzzle(idx);
+          }
+        }
+      }
+    } else {
+      var data = await res.json();
+      document.getElementById('auth-error').textContent = data.error || 'Authentication failed';
+      document.getElementById('auth-error').style.display = 'block';
+    }
+  } catch (err) {
+    document.getElementById('auth-error').textContent = 'Authentication failed';
+    document.getElementById('auth-error').style.display = 'block';
+  }
+}
+
+async function doLogout() {
+  try {
+    await fetch('/api/logout', { method: 'POST' });
+    currentUser = null;
+    serverProgress = [];
+    updateUserButton();
+    closeAuthModal();
+  } catch (err) {
+    console.log('Logout error:', err);
+  }
+}
+
+async function doSimpleLogin() {
+  var email = document.getElementById('simple-login-email').value.trim();
+  var errorEl = document.getElementById('simple-login-error');
+  
+  if (!email) {
+    errorEl.textContent = 'Please enter your email';
+    errorEl.style.display = 'block';
+    return;
+  }
+  
+  try {
+    var res = await fetch('/api/auth', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email })
+    });
+    
+    if (res.ok) {
+      currentUser = await res.json();
+      if (currentUser.isNew && typeof gtag === 'function') {
+        gtag('event', 'conversion', { 'send_to': 'AW-17966778561/3o82COby1YAcEMGRnfdC', 'value': 1.0, 'currency': 'USD' });
+      }
+      updateUserButton();
+      await loadServerProgress();
+      await syncLocalProgressToServer();
+      
+      document.getElementById('simple-login-overlay').classList.add('hidden');
+      document.getElementById('simple-login-overlay').style.display = 'none';
+      document.getElementById('game-content').style.visibility = 'visible';
+      
+      if (currentUser.lastPuzzleId) {
+        var idx = PUZZLES.findIndex(function(p) { return p.id === currentUser.lastPuzzleId; });
+        if (idx >= 0) {
+          loadPuzzle(idx);
+        }
+      }
+    } else {
+      var data = await res.json();
+      errorEl.textContent = data.error || 'Authentication failed';
+      errorEl.style.display = 'block';
+    }
+  } catch (err) {
+    errorEl.textContent = 'Authentication failed';
+    errorEl.style.display = 'block';
+  }
+}
+
+function showWelcomeFromSimple() {
+  document.getElementById('simple-login-overlay').classList.add('hidden');
+  document.getElementById('simple-login-overlay').style.display = 'none';
+  document.getElementById('welcome-overlay').classList.remove('hidden');
+  document.getElementById('welcome-overlay').style.display = 'flex';
+}
+
+async function saveLastPuzzle(puzzleId) {
+  if (!currentUser) return;
+  try {
+    await fetch('/api/user/last-puzzle', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ puzzleId: puzzleId })
+    });
+  } catch (err) {
+    console.log('Error saving last puzzle:', err);
+  }
+}
+
+async function checkLoggedIn() {
+  // Handle ?reset=1 BEFORE any server sync happens
+  if (new URLSearchParams(window.location.search).get('reset') === '1') {
+    for (var i = 0; i < 200; i++) {
+      localStorage.removeItem('associology-solved-' + i);
+    }
+    localStorage.removeItem('associology-puzzle-hints');
+    localStorage.removeItem('associology-puzzle-ratings');
+    localStorage.removeItem('associology-skip-welcome');
+    localStorage.removeItem('associology-has-played');
+    solvedPuzzles = {};
+    try { await fetch('/api/user/progress/reset', { method: 'POST' }); } catch(e) {}
+    alert('All progress cleared! The page will now reload.');
+    window.location.href = window.location.pathname;
+    return;
+  }
+
+  var skipWelcome = localStorage.getItem('associology-skip-welcome');
+  var hasPlayedBefore = localStorage.getItem('associology-has-played');
+  
+  // Detect offline/local mode (file:// protocol or no server)
+  var isLocalMode = window.location.protocol === 'file:';
+  
+  if (isLocalMode) {
+    console.log('[Local Mode] Running offline, skipping authentication');
+    document.getElementById('simple-login-overlay').classList.add('hidden');
+    document.getElementById('simple-login-overlay').style.display = 'none';
+    var isReturningLocal = skipWelcome || hasPlayedBefore;
+    if (isReturningLocal) {
+      document.getElementById('welcome-overlay').classList.add('hidden');
+      document.getElementById('welcome-overlay').style.display = 'none';
+      document.getElementById('game-content').style.visibility = 'visible';
+    } else {
+      document.getElementById('welcome-overlay').classList.remove('hidden');
+      document.getElementById('welcome-overlay').style.display = 'flex';
+    }
+    setTimeout(function() { window.scrollTo(0, 0); }, 50);
+    return;
+  }
+  
+  if (isCollectionMode) {
+    document.getElementById('simple-login-overlay').classList.add('hidden');
+    document.getElementById('simple-login-overlay').style.display = 'none';
+    document.getElementById('welcome-overlay').classList.remove('hidden');
+    document.getElementById('welcome-overlay').style.display = 'flex';
+    document.getElementById('user-btn').style.display = 'none';
+    setTimeout(function() { window.scrollTo(0, 0); }, 50);
+    return;
+  }
+  
+  try {
+    var res = await fetch('/api/user');
+    var data = await res.json();
+    if (data.user) {
+      currentUser = data.user;
+      updateUserButton();
+      await loadServerProgress();
+      
+      var forceWelcome = new URLSearchParams(window.location.search).get('welcome') === '1';
+      if (forceWelcome) {
+        window._forceWelcomeMode = true;
+        document.getElementById('welcome-overlay').classList.remove('hidden');
+        document.getElementById('welcome-overlay').style.display = 'flex';
+        document.getElementById('simple-login-overlay').classList.add('hidden');
+        document.getElementById('simple-login-overlay').style.display = 'none';
+        document.getElementById('game-content').style.visibility = 'hidden';
+        return;
+      }
+      
+      // Logged-in users go straight to game
+      document.getElementById('welcome-overlay').classList.add('hidden');
+      document.getElementById('welcome-overlay').style.display = 'none';
+      document.getElementById('simple-login-overlay').classList.add('hidden');
+      document.getElementById('simple-login-overlay').style.display = 'none';
+      document.getElementById('game-content').style.visibility = 'visible';
+      
+      // Store last puzzle info for initializeGame() to use (don't load here to avoid race condition)
+      var urlHasPuzzle = new URLSearchParams(window.location.search).get('puzzle') !== null;
+      if (currentUser.lastPuzzleId && !urlHasPuzzle) {
+        window._authLastPuzzleId = currentUser.lastPuzzleId;
+      }
+      
+      // Reset scroll to ensure centered on load
+      setTimeout(function() { window.scrollTo(0, 0); }, 50);
+      return;
+    }
+  } catch (err) {
+    console.log('Auth check error:', err);
+  }
+  
+  // Force welcome page with ?welcome=1 even when not logged in
+  var forceWelcomeNotLoggedIn = new URLSearchParams(window.location.search).get('welcome') === '1';
+  if (forceWelcomeNotLoggedIn) {
+    document.getElementById('welcome-overlay').classList.remove('hidden');
+    document.getElementById('welcome-overlay').style.display = 'flex';
+    document.getElementById('simple-login-overlay').classList.add('hidden');
+    document.getElementById('simple-login-overlay').style.display = 'none';
+    return;
+  }
+  
+  // Not logged in - check if returning visitor
+  var isReturningPlayer = skipWelcome || hasPlayedBefore || getSolvedCount() > 0;
+  if (isReturningPlayer) {
+    // Show simple login for returning players
+    document.getElementById('simple-login-overlay').classList.remove('hidden');
+    document.getElementById('simple-login-overlay').style.display = 'flex';
+  } else {
+    // Show welcome screen for new players
+    document.getElementById('welcome-overlay').classList.remove('hidden');
+    document.getElementById('welcome-overlay').style.display = 'flex';
+  }
+}
+
+async function loadServerProgress() {
+  if (!currentUser) return;
+  try {
+    var res = await fetch('/api/user/progress');
+    var data = await res.json();
+    serverProgress = data.progress || [];
+    
+    serverProgress.forEach(function(puzzleId) {
+      var idx = PUZZLES.findIndex(function(p) { return p.id === puzzleId; });
+      if (idx >= 0 && !solvedPuzzles[puzzleId]) {
+        solvedPuzzles[puzzleId] = true;
+        localStorage.setItem('associology-solved-' + idx, 'true');
+      }
+    });
+    
+    if (data.hints) {
+      Object.keys(data.hints).forEach(function(pid) {
+        puzzleHints[pid] = data.hints[pid];
+      });
+      localStorage.setItem('associology-puzzle-hints', JSON.stringify(puzzleHints));
+    }
+    if (data.ratings) {
+      Object.keys(data.ratings).forEach(function(pid) {
+        puzzleRatingsLocal[pid] = data.ratings[pid];
+      });
+      localStorage.setItem('associology-puzzle-ratings', JSON.stringify(puzzleRatingsLocal));
+    }
+    
+    if (document.getElementById('gallery-modal').classList.contains('show')) renderGallery();
+  } catch (err) {
+    console.log('Progress load error:', err);
+  }
+}
+
+async function syncLocalProgressToServer() {
+  if (!currentUser) return;
+  
+  for (var puzzleId in solvedPuzzles) {
+    if (solvedPuzzles[puzzleId]) {
+      try {
+        await fetch('/api/user/progress', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ puzzleId: parseInt(puzzleId) })
+        });
+      } catch (err) {
+        console.log('Sync error:', err);
+      }
+    }
+  }
+}
+
+async function saveProgressToServer(puzzleId) {
+  if (!currentUser) return;
+  try {
+    await fetch('/api/user/progress', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ puzzleId: puzzleId })
+    });
+  } catch (err) {
+    console.log('Save progress error:', err);
+  }
+}
+
+function isPreviewMode() {
+  return window.location.hostname !== 'associology.net' || isTestPreviewMode || isCollectionMode;
+}
+
+var previewChecks = {};
+try {
+  var storedChecks = localStorage.getItem('associology-preview-checks');
+  if (storedChecks) previewChecks = JSON.parse(storedChecks);
+} catch(e) {}
+
+function togglePreviewCheck() {
+  if (!currentPuzzle) return;
+  var cb = document.getElementById('preview-checkbox');
+  if (cb.checked) {
+    previewChecks[currentPuzzle.id] = true;
+  } else {
+    delete previewChecks[currentPuzzle.id];
+  }
+  localStorage.setItem('associology-preview-checks', JSON.stringify(previewChecks));
+  updatePreviewCheckLabel();
+}
+
+function updatePreviewCheck() {
+  if (!isPreviewMode()) return;
+  document.getElementById('preview-check').style.display = 'inline-flex';
+  var cb = document.getElementById('preview-checkbox');
+  cb.checked = currentPuzzle && !!previewChecks[currentPuzzle.id];
+  updatePreviewCheckLabel();
+}
+
+function updatePreviewCheckLabel() {
+  var label = document.getElementById('preview-check-label');
+  var cb = document.getElementById('preview-checkbox');
+  var count = Object.keys(previewChecks).length;
+  label.textContent = cb.checked ? 'Reviewed' : 'Review';
+  label.style.color = cb.checked ? '#4ade80' : '#aaa';
+  if (count > 0) {
+    label.textContent += ' (' + count + ' total)';
+  }
+}
+
+function trackPuzzleStart(puzzleId) {
+  if (isPreviewMode()) {
+    console.log('[Preview Mode] Skipping analytics for puzzle start:', puzzleId);
+    return;
+  }
+  fetch('/api/analytics/start', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ puzzleId: puzzleId })
+  }).catch(function(err) { console.log('Analytics error:', err); });
+}
+
+var lastPuzzleStats = null;
+
+function trackPuzzleComplete(puzzleId, movesToSolve, usedCenterHint, hintsUsed, gaveUp) {
+  var playerScore = calculateScore(movesToSolve, hintsUsed, gaveUp || false);
+  var playerRating = getScoreLabel(playerScore).text.replace(/[⚡🎯✓💪🧩👀]\s*/g, '');
+  
+  if (isPreviewMode()) {
+    console.log('[Preview Mode] Skipping analytics for puzzle complete:', puzzleId);
+    // Still update display with mock data so UI works
+    lastPuzzleStats = { playerMoves: movesToSolve, playerHints: hintsUsed };
+    updateGamificationDisplay();
+    return;
+  }
+  fetch('/api/analytics/complete', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ 
+      puzzleId: puzzleId, 
+      movesToSolve: movesToSolve, 
+      usedCenterHint: usedCenterHint,
+      hintsUsed: hintsUsed,
+      score: playerScore,
+      rating: playerRating
+    })
+  })
+  .then(function(res) { return res.json(); })
+  .then(function(data) {
+    if (data.stats) {
+      lastPuzzleStats = data.stats;
+      lastPuzzleStats.playerMoves = movesToSolve;
+      lastPuzzleStats.playerHints = hintsUsed;
+      updateGamificationDisplay();
+    }
+  })
+  .catch(function(err) { console.log('Analytics error:', err); });
+}
+
+function calculateMasteryStars(moves, parValue) {
+  // 3 stars: at or below par, 2 stars: within 2 of par, 1 star: completed
+  if (moves <= parValue) return 3;
+  if (moves <= parValue + 2) return 2;
+  return 1;
+}
+
+function getParDisplay(moves, parValue) {
+  var diff = moves - parValue;
+  if (diff < 0) return { text: Math.abs(diff) + ' under par', class: 'par-under' };
+  if (diff === 0) return { text: 'Par!', class: 'par-even' };
+  return { text: '+' + diff + ' over par', class: 'par-over' };
+}
+
+function updateGamificationDisplay() {
+  var container = document.getElementById('gamification-stats');
+  if (!container) return;
+  
+  var moves = lastPuzzleStats ? lastPuzzleStats.playerMoves : 0;
+  var hints = lastPuzzleStats ? lastPuzzleStats.playerHints : 0;
+  var parValue = optimalMoves || 4; // fallback to 4 if not calculated
+  
+  // Calculate values
+  var stars = calculateMasteryStars(moves, parValue);
+  var par = getParDisplay(moves, parValue);
+  var noHint = hints === 0;
+  
+  // Build display
+  var html = '<div class="gamification-row">';
+  
+  // Mastery Stars
+  html += '<div class="gamification-item mastery-stars">';
+  for (var i = 0; i < 3; i++) {
+    html += '<span class="star ' + (i < stars ? 'filled' : '') + '">★</span>';
+  }
+  html += '</div>';
+  
+  // Par Display with par value
+  html += '<div class="gamification-item ' + par.class + '">' + par.text + ' (par: ' + parValue + ')</div>';
+  
+  // No-Hint Badge
+  if (noHint) {
+    html += '<div class="gamification-item no-hint-badge">🧠 No Hints!</div>';
+  }
+  
+  html += '</div>';
+  container.innerHTML = html;
+  container.style.display = 'block';
+}
+
+var selectedDifficulty = null;
+var selectedEnjoyment = null;
+var ratedPuzzles = JSON.parse(localStorage.getItem('associology-rated') || '{}');
+
+function isBetaMode() {
+  var params = new URLSearchParams(window.location.search);
+  return params.get('beta') === '1';
+}
+
+function showInlineRating() {
+  if (isBetaMode()) {
+    showBetaRatingModal();
+    return;
+  }
+  if (ratedPuzzles[currentPuzzle.id]) return;
+  document.getElementById('inline-rating').classList.add('show');
+  document.getElementById('rating-thanks').classList.remove('show');
+  document.querySelectorAll('.emoji-btn').forEach(function(btn) {
+    btn.classList.remove('selected');
+    btn.disabled = false;
+  });
+}
+
+function showBetaRatingModal() {
+  selectedDifficulty = null;
+  selectedEnjoyment = null;
+  document.getElementById('beta-comment').value = '';
+  document.getElementById('beta-comment-section').style.display = '';
+  updateRatingUI();
+  document.getElementById('rating-modal').classList.add('show');
+}
+
+function hideInlineRating() {
+  document.getElementById('inline-rating').classList.remove('show');
+}
+
+async function submitEmojiRating(rating) {
+  var btns = document.querySelectorAll('.emoji-btn');
+  btns.forEach(function(btn, idx) {
+    btn.classList.toggle('selected', idx === rating - 1);
+    btn.disabled = true;
+  });
+  
+  document.getElementById('rating-thanks').classList.add('show');
+  
+  if (isPreviewMode()) {
+    console.log('[Preview Mode] Skipping rating submission for puzzle:', currentPuzzle.id);
+    ratedPuzzles[currentPuzzle.id] = true;
+    localStorage.setItem('associology-rated', JSON.stringify(ratedPuzzles));
+    setTimeout(hideInlineRating, 1500);
+    return;
+  }
+  
+  try {
+    var response = await fetch('/api/ratings', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        puzzleId: currentPuzzle.id,
+        difficulty: null,
+        enjoyment: rating
+      })
+    });
+    
+    if (response.ok) {
+      ratedPuzzles[currentPuzzle.id] = true;
+      localStorage.setItem('associology-rated', JSON.stringify(ratedPuzzles));
+    }
+  } catch (err) {
+    console.log('Rating error:', err);
+  }
+  
+  setTimeout(hideInlineRating, 1500);
+}
+
+function openRatingModal() {
+  showInlineRating();
+}
+
+function closeRatingModal() {
+  document.getElementById('rating-modal').classList.remove('show');
+  hideInlineRating();
+}
+
+function selectDifficulty(level) {
+  selectedDifficulty = level;
+  updateRatingUI();
+}
+
+function selectEnjoyment(stars) {
+  selectedEnjoyment = stars;
+  updateRatingUI();
+}
+
+function updateRatingUI() {
+  var diffBtns = document.querySelectorAll('.difficulty-btns button');
+  diffBtns.forEach(function(btn, idx) {
+    btn.classList.toggle('selected', selectedDifficulty === idx + 1);
+  });
+  
+  var starBtns = document.querySelectorAll('.star-rating button');
+  starBtns.forEach(function(btn, idx) {
+    btn.classList.toggle('active', selectedEnjoyment !== null && idx < selectedEnjoyment);
+  });
+  
+  document.getElementById('rating-submit').disabled = !(selectedDifficulty && selectedEnjoyment);
+}
+
+async function submitRating() {
+  if (!selectedDifficulty || !selectedEnjoyment) return;
+  
+  if (isPreviewMode()) {
+    console.log('[Preview Mode] Skipping rating submission for puzzle:', currentPuzzle.id);
+    ratedPuzzles[currentPuzzle.id] = true;
+    localStorage.setItem('associology-rated', JSON.stringify(ratedPuzzles));
+    closeRatingModal();
+    return;
+  }
+  
+  var payload = {
+    puzzleId: currentPuzzle.id,
+    difficulty: selectedDifficulty,
+    enjoyment: selectedEnjoyment
+  };
+  
+  if (isBetaMode()) {
+    var commentEl = document.getElementById('beta-comment');
+    payload.comment = commentEl ? commentEl.value.trim() : '';
+    payload.isBeta = true;
+  }
+  
+  try {
+    var response = await fetch('/api/ratings', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    
+    if (response.ok) {
+      ratedPuzzles[currentPuzzle.id] = true;
+      localStorage.setItem('associology-rated', JSON.stringify(ratedPuzzles));
+      closeRatingModal();
+    } else {
+      console.log('Rating failed:', response.status);
+      closeRatingModal();
+    }
+  } catch (err) {
+    console.log('Rating error:', err);
+    closeRatingModal();
+  }
+}
+
+// Load solved puzzles from localStorage
+function loadSolvedPuzzles() {
+  PUZZLES.forEach(function(p, idx) {
+    if (localStorage.getItem('associology-solved-' + idx)) {
+      solvedPuzzles[p.id] = true;
+    }
+  });
+}
+
+// Save a puzzle as solved
+function saveSolvedPuzzle(idx) {
+  localStorage.setItem('associology-solved-' + idx, 'true');
+  var puzzleId = PUZZLES[idx].id;
+  saveProgressToServer(puzzleId);
+}
+
+var puzzleHints = {};
+var puzzleRatingsLocal = {};
+
+function loadPuzzleHints() {
+  try {
+    var stored = localStorage.getItem('associology-puzzle-hints');
+    if (stored) puzzleHints = JSON.parse(stored);
+    var storedRatings = localStorage.getItem('associology-puzzle-ratings');
+    if (storedRatings) puzzleRatingsLocal = JSON.parse(storedRatings);
+  } catch (e) { puzzleHints = {}; puzzleRatingsLocal = {}; }
+}
+
+function savePuzzleHints(puzzleId, hintCount, rating) {
+  puzzleHints[puzzleId] = hintCount;
+  if (rating) puzzleRatingsLocal[puzzleId] = rating;
+  localStorage.setItem('associology-puzzle-hints', JSON.stringify(puzzleHints));
+  localStorage.setItem('associology-puzzle-ratings', JSON.stringify(puzzleRatingsLocal));
+}
+
+var activeHintFilter = 'all';
+
+// Count solved puzzles
+function getSolvedCount() {
+  return Object.keys(solvedPuzzles).length;
+}
+
+// Find the first unsolved puzzle index (returns 0 if all solved)
+function getFirstUnsolvedIdx() {
+  for (var i = 0; i < PUZZLES.length; i++) {
+    if (!solvedPuzzles[PUZZLES[i].id]) {
+      return i;
+    }
+  }
+  return 0; // All solved, return to beginning
+}
+
+// Update progress indicator (simplified - elements removed from UI)
+function updateProgressIndicator() {
+  // Progress tracking still works via localStorage, just no visible indicator
+  // This function is kept for compatibility with existing calls
+}
+
+// Reset all progress
+function resetProgress() {
+  if (!confirm('Are you sure you want to reset all progress? This cannot be undone.')) {
+    return;
+  }
+  
+  // Clear all solved puzzle keys from localStorage
+  for (var i = 0; i < PUZZLES.length; i++) {
+    localStorage.removeItem('associology-solved-' + i);
+  }
+  
+  // Clear the skip welcome preference too
+  localStorage.removeItem('associology-skip-welcome');
+  
+  // Reset in-memory state
+  solvedPuzzles = {};
+  
+  // Close help modal
+  closeHelp();
+  
+  // Reload puzzle 1 fresh
+  loadPuzzle(0);
+  
+  // Show welcome screen again
+  document.getElementById('welcome-overlay').classList.remove('hidden');
+  document.getElementById('welcome-overlay').style.display = 'flex';
+  document.getElementById('game-content').style.visibility = 'hidden';
+}
+
+// Load solved state on init
+loadSolvedPuzzles();
+loadPuzzleHints();
+var _authResolve;
+window._authReady = new Promise(function(resolve) { _authResolve = resolve; });
+checkLoggedIn().then(function() { _authResolve(); });
+
+const board = document.getElementById('board');
+const slicesGroup = document.getElementById('slices');
+const labelsGroup = document.getElementById('labels');
+
+function openHelp() { document.getElementById('help-modal').classList.add('show'); }
+function closeHelp() { document.getElementById('help-modal').classList.remove('show'); }
+async function openGallery() { 
+  if (!galleryRatingsCache) await fetchGalleryRatings();
+  renderGallery(); 
+  document.getElementById('gallery-search').value = '';
+  document.getElementById('search-clear').classList.remove('show');
+  document.getElementById('search-results-info').classList.remove('show');
+  activeHintFilter = 'all';
+  document.querySelectorAll('.hint-filter-btn').forEach(function(btn) {
+    btn.classList.toggle('active', btn.dataset.hint === 'all');
+  });
+  document.getElementById('gallery-modal').classList.add('show'); 
+}
+function closeGallery() { document.getElementById('gallery-modal').classList.remove('show'); }
+
+function seeInGallery() {
+  var input = document.getElementById('jump-input');
+  var puzzleNum = parseInt(input.value);
+  var targetIdx = (isNaN(puzzleNum) || puzzleNum < 1 || puzzleNum > PUZZLES.length) 
+    ? currentPuzzleIdx 
+    : puzzleNum - 1;
+  
+  openGallery();
+  // Scroll to target puzzle after gallery renders
+  setTimeout(function() {
+    var items = document.querySelectorAll('.gallery-item');
+    if (items[targetIdx]) {
+      items[targetIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }, 100);
+  input.value = '';
+}
+
+// Cultural puzzles have proper nouns as center word or in clues
+function isCultural(puzzleId) {
+  return [23, 29, 30, 31, 32, 33, 35, 49, 56, 57, 66, 71].indexOf(puzzleId) !== -1;
+}
+
+function toggleBadgeTooltip() {
+  var tooltip = document.getElementById('badge-tooltip');
+  var content = document.getElementById('badge-tooltip-content');
+  
+  if (tooltip.classList.contains('show')) {
+    tooltip.classList.remove('show');
+    return;
+  }
+  
+  if (isCultural(currentPuzzle.id)) {
+    content.innerHTML = '<strong>🌍 Cultural Puzzle</strong><br>The mystery word and some clues may be famous names, brands, or places — not just dictionary words.';
+  } else {
+    content.innerHTML = '<strong>📖 Classic Puzzle</strong><br>All words in this puzzle are standard dictionary words.';
+  }
+  
+  tooltip.classList.add('show');
+  
+  // Auto-hide after 4 seconds
+  setTimeout(function() {
+    tooltip.classList.remove('show');
+  }, 4000);
+}
+
+// Hide badge tooltip when clicking elsewhere
+document.addEventListener('click', function(e) {
+  var tooltip = document.getElementById('badge-tooltip');
+  var badge = document.getElementById('puzzle-type-badge');
+  if (tooltip && badge && !tooltip.contains(e.target) && e.target !== badge) {
+    tooltip.classList.remove('show');
+  }
+});
+
+var galleryRatingsCache = null;
+
+async function fetchGalleryRatings() {
+  try {
+    const res = await fetch('/api/ratings');
+    if (res.ok) {
+      const data = await res.json();
+      galleryRatingsCache = {};
+      data.forEach(function(r) {
+        galleryRatingsCache[r.puzzleId] = parseFloat(r.avgEnjoyment);
+      });
+    }
+  } catch (e) {}
+}
+
+function renderGallery() {
+  const g = document.getElementById('gallery-grid');
+  g.innerHTML = '';
+  PUZZLES.forEach((p, idx) => {
+    const item = document.createElement('div');
+    item.className = 'gallery-item';
+    item.dataset.idx = idx;
+    if (idx === currentPuzzleIdx) item.classList.add('current');
+    if (solvedPuzzles[p.id]) item.classList.add('solved');
+    var badge = isCultural(p.id) ? '🌍' : '📖';
+    var hintInfo = '';
+    if (solvedPuzzles[p.id] && puzzleRatingsLocal[p.id] === 'Revealed') {
+      hintInfo = '<div class="gallery-hint-count" style="color:#dc2626;font-weight:600;">Revealed</div>';
+    } else if (solvedPuzzles[p.id] && puzzleHints[p.id] !== undefined) {
+      var h = puzzleHints[p.id];
+      hintInfo = '<div class="gallery-hint-count">' + (h === 0 ? '<span class="zero-hints">0 hints</span>' : h + ' hint' + (h !== 1 ? 's' : '')) + '</div>';
+    }
+    var heartHtml = '';
+    if (galleryRatingsCache && galleryRatingsCache[p.id] >= 4.0) {
+      heartHtml = '<div class="gallery-heart">❤️</div>';
+    }
+    item.innerHTML = '<div class="gallery-badge">' + badge + '</div>' + heartHtml + '<div class="gallery-title">#' + p.id + ' ' + (p.title || '') + '</div>' + hintInfo + (solvedPuzzles[p.id] ? '<div class="solved-check">✓</div>' : '') + '<div class="search-match-info"></div>';
+    item.onclick = function() { loadPuzzle(idx); closeGallery(); };
+    g.appendChild(item);
+  });
+  // Re-apply search filter if there's a search term
+  const searchInput = document.getElementById('gallery-search');
+  if (searchInput && searchInput.value.trim()) {
+    filterGallery();
+  }
+}
+
+function getSearchableText(puzzle) {
+  // Compile all searchable content for a puzzle
+  const parts = [];
+  parts.push(puzzle.id.toString());
+  parts.push(puzzle.title || '');
+  parts.push(puzzle.centerWord || '');
+  parts.push(...(puzzle.themes || []));
+  // Add all solution words (anchors and bridges)
+  if (puzzle.solution) {
+    Object.values(puzzle.solution).forEach(word => parts.push(word));
+  }
+  return parts.join(' ').toUpperCase();
+}
+
+function findMatchType(puzzle, query) {
+  const q = query.toUpperCase();
+  if (puzzle.id.toString() === query) return 'Puzzle #' + query;
+  if ((puzzle.title || '').toUpperCase().includes(q)) return 'Title';
+  if ((puzzle.centerWord || '').toUpperCase().includes(q)) return 'Center: ' + puzzle.centerWord;
+  if ((puzzle.themes || []).some(t => t.toUpperCase().includes(q))) {
+    const match = puzzle.themes.find(t => t.toUpperCase().includes(q));
+    return 'Theme: ' + match;
+  }
+  if (puzzle.solution) {
+    const matchWord = Object.values(puzzle.solution).find(w => w.toUpperCase().includes(q));
+    if (matchWord) return 'Word: ' + matchWord;
+  }
+  return '';
+}
+
+function setHintFilter(value) {
+  activeHintFilter = value;
+  document.querySelectorAll('.hint-filter-btn').forEach(function(btn) {
+    btn.classList.toggle('active', btn.dataset.hint === String(value));
+  });
+  filterGallery();
+}
+
+function filterGallery() {
+  const searchInput = document.getElementById('gallery-search');
+  const clearBtn = document.getElementById('search-clear');
+  const resultsInfo = document.getElementById('search-results-info');
+  const query = searchInput.value.trim();
+  
+  if (query) {
+    clearBtn.classList.add('show');
+  } else {
+    clearBtn.classList.remove('show');
+  }
+  
+  const items = document.querySelectorAll('.gallery-item');
+  let visibleCount = 0;
+  const hasHintFilter = activeHintFilter !== 'all';
+  
+  items.forEach(item => {
+    const idx = parseInt(item.dataset.idx);
+    const puzzle = PUZZLES[idx];
+    const matchInfo = item.querySelector('.search-match-info');
+    let matchesSearch = true;
+    let matchesHint = true;
+    
+    if (query) {
+      const searchable = getSearchableText(puzzle);
+      matchesSearch = searchable.includes(query.toUpperCase());
+      matchInfo.textContent = matchesSearch ? findMatchType(puzzle, query) : '';
+    } else {
+      matchInfo.textContent = '';
+    }
+    
+    if (hasHintFilter) {
+      if (activeHintFilter === 'revealed') {
+        matchesHint = solvedPuzzles[puzzle.id] && puzzleRatingsLocal[puzzle.id] === 'Revealed';
+      } else {
+        var storedHints = puzzleHints[puzzle.id];
+        matchesHint = solvedPuzzles[puzzle.id] && storedHints !== undefined && storedHints === activeHintFilter;
+      }
+    }
+    
+    if (matchesSearch && matchesHint) {
+      item.classList.remove('hidden');
+      visibleCount++;
+    } else {
+      item.classList.add('hidden');
+    }
+  });
+  
+  var filterParts = [];
+  if (query) filterParts.push('"' + query + '"');
+  if (hasHintFilter) filterParts.push(activeHintFilter === 'revealed' ? '"Revealed"' : activeHintFilter + ' hint' + (activeHintFilter !== 1 ? 's' : ''));
+  
+  if (filterParts.length > 0) {
+    resultsInfo.classList.add('show');
+    resultsInfo.textContent = visibleCount + ' puzzle' + (visibleCount !== 1 ? 's' : '') + ' match ' + filterParts.join(' + ');
+  } else {
+    resultsInfo.classList.remove('show');
+  }
+}
+
+function clearSearch() {
+  const searchInput = document.getElementById('gallery-search');
+  searchInput.value = '';
+  filterGallery();
+  searchInput.focus();
+}
+
+function loadPuzzle(idx) {
+  currentPuzzleIdx = idx;
+  currentPuzzle = PUZZLES[idx];
+  document.getElementById('puzzle-title').textContent = '#' + currentPuzzle.id + ' ' + (currentPuzzle.title || '');
+  document.getElementById('prev-btn').disabled = idx === 0;
+  document.getElementById('next-btn').disabled = idx === PUZZLES.length - 1;
+
+  // Update URL to reflect current puzzle
+  updateURL(currentPuzzle.id);
+  
+  // Save last puzzle position to server
+  saveLastPuzzle(currentPuzzle.id);
+  
+  // Mark that user has played (for returning visitor detection)
+  localStorage.setItem('associology-has-played', 'true');
+
+  // Update progress indicator
+  updateProgressIndicator();
+  
+  // Reset guessing state
+  revealedHints = [];
+  guessAttempts = 0;
+  centerGuessed = false;
+  
+  // Reset gamification stats and inline rating
+  lastPuzzleStats = null;
+  var gamificationEl = document.getElementById('gamification-stats');
+  if (gamificationEl) {
+    gamificationEl.style.display = 'none';
+  }
+  var inlineRatingEl = document.getElementById('inline-rating');
+  if (inlineRatingEl) {
+    inlineRatingEl.classList.remove('show');
+  }
+  if (gamificationEl) {
+    gamificationEl.innerHTML = '';
+  }
+  
+  // Hide hints panel
+  document.getElementById('hints-panel').classList.remove('show');
+  
+  // Reset solved glow effect and hint text
+  var drops = document.querySelectorAll('.drop');
+  drops.forEach(function(drop) {
+    drop.classList.remove('solved-glow');
+  });
+  var hint = document.getElementById('bridge-hint');
+  if (hint) {
+    hint.textContent = 'Tap any word to see its meaning';
+    hint.classList.remove('solved');
+  }
+  var glossaryEl = document.getElementById('ring-glossary');
+  glossaryEl.innerHTML = '';
+  glossaryEl.style.display = '';
+  
+  // Reset center circle if in guessing mode
+  var circle = document.getElementById('center-circle');
+  circle.classList.remove('guessing-mode', 'guessed', 'show');
+  circle.onclick = function() { openGuessModal(); };
+  
+  // Hide center panel and solved banner
+  document.getElementById('center-panel').classList.remove('show');
+  document.getElementById('solved-banner').classList.remove('show');
+  
+  // Hide both button sets initially
+  document.getElementById('game-buttons').style.display = '';
+  document.getElementById('replay-buttons').style.display = 'none';
+  
+  initBoard();
+  updatePreviewCheck();
+  
+  // Check if this puzzle was previously solved
+  if (solvedPuzzles[currentPuzzle.id]) {
+    // Show in completed state
+    showPreviouslySolvedState();
+    analyticsTracked = true;
+  } else {
+    // Normal shuffle for unsolved puzzle
+    shuffle();
+    trackPuzzleStart(currentPuzzle.id);
+    analyticsTracked = false;
+  }
+}
+
+function showPreviouslySolvedState() {
+  // Set grid to solution
+  for (var pos = 0; pos < 8; pos++) {
+    grid[pos] = currentPuzzle.solution[pos];
+  }
+  renderGrid();
+  
+  // Mark as solved
+  solved = true;
+  centerGuessed = true;
+  moves = 0; // We don't know their original score, so show 0
+  
+  // Mark all slices and tokens as correct
+  var slices = document.querySelectorAll('.slice');
+  for (var i = 0; i < slices.length; i++) {
+    slices[i].classList.add('correct');
+  }
+  for (var pos = 0; pos < 8; pos++) {
+    var drop = document.getElementById("drop-" + pos);
+    var token = drop ? drop.querySelector('.token') : null;
+    if (drop) drop.classList.add('correct');
+    if (token) token.classList.add('correct');
+  }
+  
+  // Show center word as guessed
+  var circle = document.getElementById('center-circle');
+  setCenterWordText(circle, currentPuzzle.centerWord);
+  circle.classList.add('guessed');
+  circle.onclick = function() { openGuessModal(); };
+  
+  // Show solved banner
+  document.getElementById('solved-banner').innerHTML = '✓ Previously Completed';
+  document.getElementById('solved-banner').classList.add('show');
+  
+  // Show explanations
+  document.getElementById('explanations').classList.add('show');
+  
+  // Show replay button instead of game buttons
+  document.getElementById('game-buttons').style.display = 'none';
+  document.getElementById('replay-buttons').style.display = 'flex';
+  
+  // Show center panel with explanations (no score since we don't have original data)
+  showCenterPanelPreviouslySolved();
+}
+
+function showCenterWordNote() {
+  var noteEl = document.getElementById('center-word-note');
+  if (noteEl && currentPuzzle.centerWordNote) {
+    noteEl.textContent = currentPuzzle.centerWordNote;
+    noteEl.style.display = '';
+  } else if (noteEl) {
+    noteEl.style.display = 'none';
+  }
+}
+
+function showCenterPanelPreviouslySolved() {
+  document.getElementById('center-word-display').textContent = currentPuzzle.centerWord;
+  showCenterWordNote();
+  var panelList = document.getElementById('center-panel-list');
+  panelList.innerHTML = '';
+  
+  // Simple "previously solved" indicator instead of score
+  var infoDiv = document.createElement('div');
+  infoDiv.className = 'center-guess-info success';
+  infoDiv.textContent = '✓ You solved this puzzle previously';
+  panelList.appendChild(infoDiv);
+  
+  for (var theme in currentPuzzle.centerExplanations) {
+    var meaning = currentPuzzle.centerExplanations[theme];
+    var item = document.createElement('div');
+    item.className = 'center-panel-item';
+    item.innerHTML = '<span class="center-panel-theme">' + theme + '</span><span class="center-panel-meaning">' + meaning + '</span>';
+    panelList.appendChild(item);
+  }
+  document.getElementById('center-panel').classList.add('show');
+}
+
+function playAgain() {
+  // Reset to playable state (but keep it marked as solved in gallery)
+  solved = false;
+  centerGuessed = false;
+  moves = 0;
+  revealedHints = [];
+  guessAttempts = 0;
+  
+  // Hide solved state UI
+  document.getElementById('solved-banner').classList.remove('show');
+  document.getElementById('center-panel').classList.remove('show');
+  document.getElementById('explanations').classList.remove('show');
+  document.getElementById('replay-buttons').style.display = 'none';
+  document.getElementById('game-buttons').style.display = 'flex';
+  
+  // Reset center circle
+  var circle = document.getElementById('center-circle');
+  circle.classList.remove('guessed', 'show');
+  // Show only "?" until ring is solved
+  circle.innerHTML = '<span class="center-mystery">?</span>';
+  circle.onclick = function() { openGuessModal(); };
+  
+  // Reset slices
+  var slices = document.querySelectorAll('.slice');
+  for (var i = 0; i < slices.length; i++) {
+    slices[i].classList.remove('correct');
+  }
+  
+  // Shuffle and start fresh
+  shuffle();
+}
+
+function prevPuzzle() { if (currentPuzzleIdx > 0) loadPuzzle(currentPuzzleIdx - 1); }
+function nextPuzzle() { if (currentPuzzleIdx < PUZZLES.length - 1) loadPuzzle(currentPuzzleIdx + 1); }
+
+function jumpToPuzzle() {
+  var input = document.getElementById('jump-input');
+  var puzzleNum = parseInt(input.value);
+  if (isNaN(puzzleNum) || puzzleNum < 1 || puzzleNum > PUZZLES.length) {
+    input.value = '';
+    input.placeholder = '1-' + PUZZLES.length;
+    input.focus();
+    return;
+  }
+  input.value = '';
+  input.blur();
+  loadPuzzle(puzzleNum - 1);
+  
+  // Reset scroll position to prevent mobile keyboard shift
+  setTimeout(function() {
+    window.scrollTo(0, 0);
+  }, 100);
+}
+
+function updateURL(puzzleId) {
+  if (window._forceWelcomeMode) return;
+  var params = new URLSearchParams(window.location.search);
+  params.set('puzzle', puzzleId);
+  var newURL = window.location.pathname + '?' + params.toString();
+  window.history.replaceState({puzzle: puzzleId}, '', newURL);
+}
+
+function getPuzzleFromURL() {
+  var params = new URLSearchParams(window.location.search);
+  var puzzleParam = params.get('puzzle');
+  if (puzzleParam) {
+    var puzzleId = parseInt(puzzleParam);
+    for (var i = 0; i < PUZZLES.length; i++) {
+      if (PUZZLES[i].id === puzzleId) {
+        return i;
+      }
+    }
+  }
+  return null;
+}
+
+function getBoardSize() { return board.getBoundingClientRect().width; }
+
+function polarToXY(angleDeg, radiusFrac, size) {
+  var rad = (angleDeg - 90) * Math.PI / 180;
+  var r = (size / 2) * radiusFrac;
+  return { x: size/2 + r * Math.cos(rad), y: size/2 + r * Math.sin(rad) };
+}
+
+function drawSlice(startAngle, endAngle, color) {
+  var cx = 250, cy = 250, r = 240;
+  var start = (startAngle - 90) * Math.PI / 180;
+  var end = (endAngle - 90) * Math.PI / 180;
+  var x1 = cx + r * Math.cos(start), y1 = cy + r * Math.sin(start);
+  var x2 = cx + r * Math.cos(end), y2 = cy + r * Math.sin(end);
+  var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("d", "M " + cx + " " + cy + " L " + x1 + " " + y1 + " A " + r + " " + r + " 0 0 1 " + x2 + " " + y2 + " Z");
+  path.setAttribute("fill", color);
+  path.setAttribute("class", "slice");
+  return path;
+}
+
+function drawLabel(angle, text, id) {
+  var cx = 250, cy = 250, r = 222;
+  var startAngle = angle - 30, endAngle = angle + 30;
+  var isBottom = angle > 90 && angle < 270;
+  if (isBottom) { var temp = startAngle; startAngle = endAngle; endAngle = temp; }
+  var startRad = (startAngle - 90) * Math.PI / 180;
+  var endRad = (endAngle - 90) * Math.PI / 180;
+  var x1 = cx + r * Math.cos(startRad), y1 = cy + r * Math.sin(startRad);
+  var x2 = cx + r * Math.cos(endRad), y2 = cy + r * Math.sin(endRad);
+  var pathId = "arc-" + id;
+  var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("id", pathId);
+  path.setAttribute("d", "M " + x1 + " " + y1 + " A " + r + " " + r + " 0 0 " + (isBottom ? 0 : 1) + " " + x2 + " " + y2);
+  path.setAttribute("fill", "none");
+  var textEl = document.createElementNS("http://www.w3.org/2000/svg", "text");
+  textEl.setAttribute("class", "theme-label");
+  var textPath = document.createElementNS("http://www.w3.org/2000/svg", "textPath");
+  textPath.setAttribute("href", "#" + pathId);
+  textPath.setAttribute("startOffset", "50%");
+  textPath.setAttribute("text-anchor", "middle");
+  textPath.textContent = text;
+  textEl.appendChild(textPath);
+  return { path: path, text: textEl };
+}
+
+function initBoard() {
+  var drops = document.querySelectorAll('.drop');
+  for (var i = 0; i < drops.length; i++) drops[i].remove();
+  slicesGroup.innerHTML = '';
+  var angles = [270, 0, 90, 180];
+  for (var i = 0; i < angles.length; i++) {
+    slicesGroup.appendChild(drawSlice(angles[i], angles[i] + 90, currentPuzzle.colors[i]));
+  }
+  document.querySelector('.board').classList.add('loaded');
+  
+  labelsGroup.innerHTML = '';
+  var defs = document.querySelector('#svg defs');
+  if (!defs) { 
+    defs = document.createElementNS("http://www.w3.org/2000/svg", "defs"); 
+    document.getElementById('svg').insertBefore(defs, slicesGroup); 
+  }
+  defs.innerHTML = '';
+  
+  var labelAngles = [315, 45, 135, 225];
+  for (var i = 0; i < labelAngles.length; i++) {
+    var result = drawLabel(labelAngles[i], currentPuzzle.themes[i], "theme-" + i);
+    defs.appendChild(result.path);
+    labelsGroup.appendChild(result.text);
+  }
+  
+  var positions = {
+    0: { type: "bridge", angle: 0, radius: 0.65 },
+    1: { type: "anchor", angle: 45, radius: 0.58 },
+    2: { type: "bridge", angle: 90, radius: 0.65 },
+    3: { type: "anchor", angle: 135, radius: 0.58 },
+    4: { type: "bridge", angle: 180, radius: 0.65 },
+    5: { type: "anchor", angle: 225, radius: 0.58 },
+    6: { type: "bridge", angle: 270, radius: 0.65 },
+    7: { type: "anchor", angle: 315, radius: 0.58 }
+  };
+  
+  for (var pos = 0; pos < 8; pos++) {
+    var cfg = positions[pos];
+    var drop = document.createElement('div');
+    drop.id = "drop-" + pos;
+    drop.className = "drop " + cfg.type;
+    drop.dataset.pos = pos;
+    drop.dataset.angle = cfg.angle;
+    drop.dataset.radius = cfg.radius;
+    (function(p) {
+      drop.onclick = function() { handleDropClick(p); };
+    })(pos);
+    board.appendChild(drop);
+  }
+  positionDropZones();
+  window.addEventListener('resize', positionDropZones);
+}
+
+function positionDropZones() {
+  var size = getBoardSize();
+  for (var pos = 0; pos < 8; pos++) {
+    var drop = document.getElementById("drop-" + pos);
+    if (!drop) continue;
+    var angle = parseFloat(drop.dataset.angle);
+    var radius = parseFloat(drop.dataset.radius);
+    var coords = polarToXY(angle, radius, size);
+    drop.style.left = coords.x + 'px';
+    drop.style.top = coords.y + 'px';
+    if (drop.classList.contains('bridge')) {
+      drop.style.transform = "translate(-50%, -50%) rotate(" + angle + "deg)";
+    }
+  }
+}
+
+var optimalMoves = 0;
+
+function shuffle() {
+  solved = false;
+  moves = 0;
+  selected = null;
+  centerGuessed = false;
+  guessAttempts = 0;
+  revealedHints = [];
+  updateMoveCount();
+  document.getElementById('solved-banner').classList.remove('show');
+  hideBridgeTooltip();
+  document.getElementById('center-circle').classList.remove('show', 'guessed');
+  document.getElementById('center-circle').innerHTML = '<span class="center-mystery">?</span>';
+  document.getElementById('center-panel').classList.remove('show');
+  document.getElementById('game-buttons').style.display = 'flex';
+  hideExplanations();
+  
+  var anchorPos = [1, 3, 5, 7], bridgePos = [0, 2, 4, 6];
+  var anchorWords = anchorPos.map(function(p) { return currentPuzzle.solution[p]; });
+  var bridgeWords = bridgePos.map(function(p) { return currentPuzzle.solution[p]; });
+  var anchorD = getDerangement(4), bridgeD = getDerangement(4);
+  for (var i = 0; i < anchorPos.length; i++) grid[anchorPos[i]] = anchorWords[anchorD[i]];
+  for (var i = 0; i < bridgePos.length; i++) grid[bridgePos[i]] = bridgeWords[bridgeD[i]];
+  
+  optimalMoves = calculateOptimalMoves(anchorD, bridgeD);
+  updateParDisplay();
+  
+  renderGrid();
+  checkGroups();
+}
+
+function updateParDisplay() {
+  var parEl = document.getElementById('par-display');
+  if (parEl && optimalMoves > 0) {
+    parEl.textContent = '(Par: ' + optimalMoves + ')';
+  } else if (parEl) {
+    parEl.textContent = '';
+  }
+}
+
+// Calculate minimum swaps needed using cycle detection
+// For two separate derangements (anchors and bridges), we sum their individual minimum swaps
+function calculateOptimalMoves(anchorD, bridgeD) {
+  function minSwapsForPermutation(perm) {
+    var n = perm.length;
+    var visited = [];
+    for (var i = 0; i < n; i++) visited.push(false);
+    var cycles = 0;
+    
+    for (var i = 0; i < n; i++) {
+      if (visited[i] || perm[i] === i) continue;
+      
+      var j = i;
+      while (!visited[j]) {
+        visited[j] = true;
+        j = perm[j];
+      }
+      cycles++;
+    }
+    
+    // Count elements already in place
+    var inPlace = 0;
+    for (var i = 0; i < n; i++) {
+      if (perm[i] === i) inPlace++;
+    }
+    
+    // Minimum swaps = elements out of place - number of cycles
+    return (n - inPlace) - cycles;
+  }
+  
+  return minSwapsForPermutation(anchorD) + minSwapsForPermutation(bridgeD);
+}
+
+function getDerangement(n) {
+  var arr;
+  do {
+    arr = [];
+    for (var i = 0; i < n; i++) arr.push(i);
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var temp = arr[i]; arr[i] = arr[j]; arr[j] = temp;
+    }
+  } while (arr.some(function(v, i) { return v === i; }));
+  return arr;
+}
+
+function renderGrid() {
+  for (var pos = 0; pos < 8; pos++) {
+    var drop = document.getElementById("drop-" + pos);
+    if (!drop) continue;
+    var word = grid[pos];
+    var existing = drop.querySelector('.token');
+    if (existing) existing.remove();
+    if (word) {
+      var token = document.createElement('div');
+      token.className = 'token';
+      token.textContent = word;
+      token.dataset.pos = pos;
+      var angle = parseFloat(drop.dataset.angle);
+      if (drop.classList.contains('bridge')) {
+        token.style.transform = "rotate(" + (-angle) + "deg)";
+      }
+      drop.appendChild(token);
+    }
+    drop.classList.remove('selected', 'correct');
+    var t = drop.querySelector('.token');
+    if (t) t.classList.remove('selected', 'correct');
+  }
+}
+
+function handleDropClick(pos, event) {
+  var drop = document.getElementById("drop-" + pos);
+  var token = drop.querySelector('.token');
+  
+  // If solved, show tooltip for all words
+  if (solved) {
+    var bridgePositions = [0, 2, 4, 6];
+    var anchorPositions = [1, 3, 5, 7];
+    if (token) {
+      var word = token.textContent;
+      var rect = token.getBoundingClientRect();
+      var x = rect.left + rect.width / 2;
+      var y = rect.bottom;
+      if (bridgePositions.indexOf(pos) !== -1) {
+        showBridgeTooltip(word, x, y, true);
+      } else if (anchorPositions.indexOf(pos) !== -1) {
+        showBridgeTooltip(word, x, y, false);
+      }
+    }
+    return;
+  }
+  
+  if (selected === null) {
+    selected = pos;
+    drop.classList.add('selected');
+    if (token) token.classList.add('selected');
+  } else if (selected === pos) {
+    selected = null;
+    drop.classList.remove('selected');
+    if (token) token.classList.remove('selected');
+  } else {
+    var swapA = selected;
+    var swapB = pos;
+    var temp = grid[swapA];
+    grid[swapA] = grid[swapB];
+    grid[swapB] = temp;
+    selected = null;
+    moves++;
+    updateMoveCount();
+    renderGrid();
+    checkGroups();
+    var tokenA = document.querySelector('#drop-' + swapA + ' .token');
+    var tokenB = document.querySelector('#drop-' + swapB + ' .token');
+    if (tokenA) tokenA.classList.add('just-swapped');
+    if (tokenB) tokenB.classList.add('just-swapped');
+    setTimeout(function() {
+      if (tokenA) tokenA.classList.remove('just-swapped');
+      if (tokenB) tokenB.classList.remove('just-swapped');
+    }, 800);
+  }
+}
+
+function updateMoveCount() { var el = document.getElementById('move-count'); if (el) el.textContent = moves; }
+
+function checkGroups() {
+  var themePos = [[7, 0, 6], [0, 1, 2], [2, 3, 4], [4, 5, 6]];
+  var allCorrect = true;
+  
+  var themeCorrect = [];
+  for (var idx = 0; idx < themePos.length; idx++) {
+    var positions = themePos[idx];
+    var isCorrect = positions.every(function(p) { return grid[p] === currentPuzzle.solution[p]; });
+    var slices = slicesGroup.querySelectorAll('.slice');
+    if (slices[idx]) {
+      if (isCorrect) slices[idx].classList.add('correct');
+      else slices[idx].classList.remove('correct');
+    }
+    if (!isCorrect) allCorrect = false;
+    themeCorrect.push(isCorrect);
+  }
+  
+  var bridgeConfig = {
+    0: { themes: [0, 1], gradientAngle: 90 },
+    2: { themes: [1, 2], gradientAngle: 180 },
+    4: { themes: [3, 2], gradientAngle: 90 },
+    6: { themes: [0, 3], gradientAngle: 180 }
+  };
+  
+  for (var pos = 0; pos < 8; pos++) {
+    var drop = document.getElementById("drop-" + pos);
+    var token = drop ? drop.querySelector('.token') : null;
+    if (!token) continue;
+    
+    token.classList.remove('correct');
+    token.style.background = '';
+    token.style.color = '';
+    token.style.borderColor = '';
+    if (drop) drop.classList.remove('correct');
+    
+    if (drop.classList.contains('bridge')) {
+      var config = bridgeConfig[pos];
+      var aCorrect = themeCorrect[config.themes[0]];
+      var bCorrect = themeCorrect[config.themes[1]];
+      
+      if (aCorrect && bCorrect) {
+        token.classList.add('correct');
+        if (drop) drop.classList.add('correct');
+      } else if (aCorrect || bCorrect) {
+        var colorA = aCorrect ? '#22c55e' : 'white';
+        var colorB = bCorrect ? '#22c55e' : 'white';
+        token.style.background = "linear-gradient(" + config.gradientAngle + "deg, " + colorA + " 50%, " + colorB + " 50%)";
+        token.style.borderColor = '#1a1a2e';
+      }
+    } else {
+      var isInCorrectTheme = false;
+      for (var idx = 0; idx < themePos.length; idx++) {
+        if (themePos[idx].indexOf(pos) !== -1 && themeCorrect[idx]) {
+          isInCorrectTheme = true;
+          break;
+        }
+      }
+      if (isInCorrectTheme) {
+        token.classList.add('correct');
+        if (drop) drop.classList.add('correct');
+      }
+    }
+  }
+  
+  if (allCorrect && !solved) {
+    solved = true;
+    solvedPuzzles[currentPuzzle.id] = true;
+    saveSolvedPuzzle(currentPuzzleIdx);
+    updateProgressIndicator();
+    highlightRingWordsOnSolve();
+    document.getElementById('solved-banner').innerHTML = '🎉 Stage 1 complete in <span id="final-moves">' + moves + '</span> moves! <strong>Tap the center</strong> to guess the word...';
+    document.getElementById('solved-banner').classList.add('show');
+    document.getElementById('game-buttons').style.display = 'none';
+    showExplanations();
+  }
+}
+
+function showExplanations() {
+  document.getElementById('explanations').classList.add('show');
+  buildRingGlossary();
+  
+  if (!centerGuessed) {
+    var circle = document.getElementById('center-circle');
+    var len = currentPuzzle.centerWord.length;
+    // Now reveal the letter count since ring is solved
+    circle.innerHTML = '<span class="letter-count">' + len + '</span><span class="letter-label">letters</span>';
+    circle.classList.add('show');
+  }
+}
+
+function buildRingGlossary() {
+  var glossary = document.getElementById('ring-glossary');
+  if (!currentPuzzle || !currentPuzzle.solution) { glossary.innerHTML = ''; return; }
+  var html = '';
+  for (var pos = 0; pos < 8; pos++) {
+    var word = currentPuzzle.solution[pos];
+    if (!word) continue;
+    var isBridge = pos % 2 === 0;
+    var upper = word.toUpperCase();
+    if (isBridge && currentPuzzle.bridges && currentPuzzle.bridges[upper]) {
+      var meanings = currentPuzzle.bridges[upper];
+      html += '<div class="ring-glossary-item"><span class="ring-glossary-word">' + upper + '</span>' + meanings[0] + '<span class="ring-glossary-bridge"> · </span>' + meanings[1] + '</div>';
+    } else if (!isBridge && currentPuzzle.anchors && currentPuzzle.anchors[upper]) {
+      html += '<div class="ring-glossary-item"><span class="ring-glossary-word">' + upper + '</span>' + currentPuzzle.anchors[upper] + '</div>';
+    }
+  }
+  glossary.innerHTML = html;
+}
+
+function hideExplanations() { 
+  document.getElementById('explanations').classList.remove('show'); 
+}
+
+function showBridgeTooltip(word, x, y, isBridge) {
+  var tooltip = document.getElementById('bridge-tooltip');
+  document.getElementById('tooltip-word').textContent = word;
+  
+  if (isBridge) {
+    var meanings = currentPuzzle.bridges[word];
+    if (!meanings) return;
+    document.getElementById('tooltip-meanings').innerHTML = '<span>' + meanings[0] + '</span> / <span>' + meanings[1] + '</span>';
+  } else {
+    var meaning = currentPuzzle.anchors ? currentPuzzle.anchors[word] : null;
+    if (!meaning) return;
+    document.getElementById('tooltip-meanings').innerHTML = '<span>' + meaning + '</span>';
+  }
+  
+  // Position tooltip
+  var tooltipWidth = 280;
+  var tooltipHeight = 80;
+  var left = Math.max(10, Math.min(x - tooltipWidth/2, window.innerWidth - tooltipWidth - 10));
+  var top = y + 20;
+  
+  // If tooltip would go off bottom, show above instead
+  if (top + tooltipHeight > window.innerHeight) {
+    top = y - tooltipHeight - 20;
+  }
+  
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+  tooltip.classList.add('show');
+}
+
+function hideBridgeTooltip() {
+  document.getElementById('bridge-tooltip').classList.remove('show');
+}
+
+// Close tooltip when clicking elsewhere
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.token') && !e.target.closest('.bridge-tooltip')) {
+    hideBridgeTooltip();
+  }
+});
+
+function setCenterWordText(el, word) {
+  el.textContent = word;
+  var len = word.length;
+  if (len <= 6) {
+    el.style.fontSize = '14px';
+  } else if (len <= 8) {
+    el.style.fontSize = '12px';
+  } else if (len <= 10) {
+    el.style.fontSize = '10px';
+  } else {
+    el.style.fontSize = '8px';
+  }
+}
+
+function openGuessModal() {
+  // If center already guessed, show the center panel with meanings
+  if (centerGuessed) {
+    document.getElementById('center-panel').classList.add('show');
+    return;
+  }
+  
+  if (!solved) return;
+  
+  // Enter guessing mode - expand center circle with input
+  enterGuessingMode();
+}
+
+function enterGuessingMode() {
+  var circle = document.getElementById('center-circle');
+  var letterCount = currentPuzzle.centerWord.length;
+  
+  document.getElementById('ring-glossary').style.display = 'none';
+  
+  // Add guessing mode class
+  circle.classList.add('guessing-mode');
+  circle.onclick = null; // Disable click while in guessing mode
+  
+  // Create input wrapper
+  circle.innerHTML = '<div class="center-input-wrapper">' +
+    '<div class="center-letter-count">' + letterCount + ' letters</div>' +
+    '<input type="text" class="center-input" id="center-guess-input" maxlength="' + (letterCount + 2) + '" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" placeholder="?">' +
+    '<button class="center-submit" onclick="submitCenterGuess()">Submit</button>' +
+    '<div class="center-wrong-guesses" id="center-wrong-guesses"></div>' +
+    '</div>';
+  
+  // Focus the input - do it immediately since this is triggered by user tap
+  var input = document.getElementById('center-guess-input');
+  if (input) {
+    input.focus();
+    // Backup focus attempt for iOS
+    setTimeout(function() {
+      if (document.activeElement !== input) {
+        input.focus();
+      }
+    }, 50);
+  }
+  
+  // Auto-scale font size as user types
+  function autoScaleCenterInput(inputEl) {
+    var len = inputEl.value.length;
+    if (len <= 5) {
+      inputEl.style.fontSize = '16px';
+      return;
+    }
+    var inputWidth = inputEl.offsetWidth || 110;
+    var availableWidth = inputWidth - 8;
+    var fontSize = Math.min(16, Math.max(8, availableWidth / (len * 0.7)));
+    inputEl.style.fontSize = fontSize + 'px';
+  }
+  
+  document.getElementById('center-guess-input').addEventListener('input', function(e) {
+    autoScaleCenterInput(e.target);
+  });
+  
+  // Setup keyboard handler
+  document.getElementById('center-guess-input').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      submitCenterGuess();
+    }
+  });
+  
+  // Show hints panel below puzzle
+  showHintsPanel();
+  
+  // Hide game buttons, keep explanations visible for word tapping
+  document.getElementById('game-buttons').style.display = 'none';
+}
+
+function showHintsPanel() {
+  var panel = document.getElementById('hints-panel');
+  var progressDiv = document.getElementById('hints-progress');
+  var hintsContainer = document.getElementById('hints-container');
+  var hintBtn = document.getElementById('panel-hint-btn');
+  
+  // Clear previous content
+  progressDiv.innerHTML = '';
+  hintsContainer.innerHTML = '';
+  
+  // Add progress dots
+  for (var d = 0; d < 4; d++) {
+    var dot = document.createElement('div');
+    dot.className = 'hint-dot';
+    if (d < revealedHints.length) {
+      dot.classList.add('revealed');
+    } else if (d === revealedHints.length) {
+      dot.classList.add('current');
+    }
+    progressDiv.appendChild(dot);
+  }
+  
+  // Add crossword hints (hidden until revealed)
+  for (var i = 0; i < currentPuzzle.centerHints.length; i++) {
+    var hintDiv = document.createElement('div');
+    hintDiv.className = 'crossword-hint';
+    hintDiv.dataset.index = i;
+    
+    if (i < revealedHints.length) {
+      hintDiv.classList.add('revealed');
+    }
+    
+    hintDiv.innerHTML = '<span class="hint-number">' + (i + 1) + '.</span> ' + currentPuzzle.centerHints[i];
+    hintsContainer.appendChild(hintDiv);
+  }
+  
+  // Setup hint button
+  if (revealedHints.length >= 4) {
+    hintBtn.textContent = 'All hints revealed';
+    hintBtn.disabled = true;
+    hintBtn.onclick = null;
+  } else {
+    hintBtn.textContent = 'Get Hint (' + (4 - revealedHints.length) + ' remaining)';
+    hintBtn.disabled = false;
+    hintBtn.onclick = revealNextHintInPanel;
+  }
+  
+  panel.classList.add('show');
+}
+
+function revealNextHintInPanel() {
+  var currentCount = revealedHints.length;
+  if (currentCount >= 4) return;
+  
+  // Reveal next hint
+  revealedHints.push(currentCount);
+  
+  // Update hint display
+  var hints = document.querySelectorAll('#hints-container .crossword-hint');
+  if (hints[currentCount]) {
+    hints[currentCount].classList.add('revealed');
+  }
+  
+  // Update progress dots
+  var dots = document.querySelectorAll('#hints-progress .hint-dot');
+  if (dots[currentCount]) {
+    dots[currentCount].classList.remove('current');
+    dots[currentCount].classList.add('revealed');
+  }
+  if (dots[currentCount + 1]) {
+    dots[currentCount + 1].classList.add('current');
+  }
+  
+  // Update button
+  var btn = document.getElementById('panel-hint-btn');
+  if (revealedHints.length >= 4) {
+    btn.textContent = 'All hints revealed';
+    btn.disabled = true;
+    btn.onclick = null;
+  } else {
+    btn.textContent = 'Get Hint (' + (4 - revealedHints.length) + ' remaining)';
+  }
+}
+
+function submitCenterGuess() {
+  var input = document.getElementById('center-guess-input');
+  var guess = input.value.trim().toUpperCase();
+  var answer = currentPuzzle.centerWord;
+  
+  // Validate - must have content
+  if (!guess) {
+    input.classList.add('shake');
+    setTimeout(function() { input.classList.remove('shake'); }, 400);
+    return;
+  }
+  
+  guessAttempts++;
+  
+  // Check if correct
+  if (guess === answer) {
+    centerGuessed = true;
+    showGuessingSuccess();
+    return;
+  }
+  
+  // Wrong guess - add to display
+  var wrongDiv = document.getElementById('center-wrong-guesses');
+  var wrongSpan = document.createElement('span');
+  wrongSpan.className = 'center-wrong-guess';
+  wrongSpan.textContent = guess;
+  wrongDiv.appendChild(wrongSpan);
+  
+  // Clear input for next guess
+  input.value = '';
+  input.classList.add('shake');
+  setTimeout(function() { input.classList.remove('shake'); }, 400);
+  
+  // Check if out of attempts (4 max)
+  if (guessAttempts >= maxAttempts) {
+    showGuessingFailure();
+    return;
+  }
+}
+
+function highlightRingWordsOnSolve() {
+  // Add glow effect to all ring word drop zones
+  var drops = document.querySelectorAll('.drop');
+  drops.forEach(function(drop) {
+    drop.classList.add('solved-glow');
+  });
+  
+  // Update hint text and make it larger
+  var hint = document.getElementById('bridge-hint');
+  if (hint) {
+    hint.textContent = 'Tap any word to see how it works';
+    hint.classList.add('solved');
+  }
+}
+
+function showGuessingSuccess() {
+  exitGuessingMode();
+  
+  var circle = document.getElementById('center-circle');
+  setCenterWordText(circle, currentPuzzle.centerWord);
+  circle.classList.add('guessed', 'celebrate');
+  setTimeout(function() { circle.classList.remove('celebrate'); }, 500);
+  
+  highlightRingWordsOnSolve();
+  
+  var hintsUsed = revealedHints.length;
+  var msg = '🎉 Complete! Solved in <span id="final-moves">' + moves + '</span> moves + found <strong>' + currentPuzzle.centerWord + '</strong> in ' + guessAttempts + ' guess' + (guessAttempts > 1 ? 'es' : '');
+  if (hintsUsed > 0) {
+    msg += ' with ' + hintsUsed + ' hint' + (hintsUsed > 1 ? 's' : '');
+  }
+  msg += '!';
+  document.getElementById('solved-banner').innerHTML = msg;
+  
+  if (!analyticsTracked) {
+    trackPuzzleComplete(currentPuzzle.id, moves, hintsUsed > 0, hintsUsed, false);
+    var _rating = getScoreLabel(calculateScore(moves, hintsUsed, false)).text.replace(/[⚡🎯✓💪🧩👀]\s*/g, '');
+    savePuzzleHints(currentPuzzle.id, hintsUsed, _rating);
+    analyticsTracked = true;
+  }
+  
+  showCenterPanel(guessAttempts);
+}
+
+function showGuessingFailure() {
+  exitGuessingMode();
+  
+  centerGuessed = true;
+  var circle = document.getElementById('center-circle');
+  setCenterWordText(circle, currentPuzzle.centerWord);
+  circle.classList.add('guessed');
+  
+  highlightRingWordsOnSolve();
+  
+  document.getElementById('solved-banner').innerHTML = '🎉 Stage 1 complete! Center word: <strong>' + currentPuzzle.centerWord + '</strong>';
+  
+  if (!analyticsTracked) {
+    trackPuzzleComplete(currentPuzzle.id, moves, true, revealedHints.length, false);
+    var _rating2 = getScoreLabel(calculateScore(moves, revealedHints.length, false)).text.replace(/[⚡🎯✓💪🧩👀]\s*/g, '');
+    savePuzzleHints(currentPuzzle.id, revealedHints.length, _rating2);
+    analyticsTracked = true;
+  }
+  
+  showCenterPanelFailure();
+}
+
+function revealAnswer() {
+  exitGuessingMode();
+  
+  centerGuessed = true;
+  var circle = document.getElementById('center-circle');
+  setCenterWordText(circle, currentPuzzle.centerWord);
+  circle.classList.add('guessed');
+  
+  highlightRingWordsOnSolve();
+  
+  document.getElementById('solved-banner').innerHTML = '🎉 Stage 1 complete! Center word: <strong>' + currentPuzzle.centerWord + '</strong>';
+  
+  if (!analyticsTracked) {
+    trackPuzzleComplete(currentPuzzle.id, moves, true, revealedHints.length, true);
+    savePuzzleHints(currentPuzzle.id, revealedHints.length, 'Revealed');
+    analyticsTracked = true;
+  }
+  
+  showCenterPanelRevealed();
+}
+
+function exitGuessingMode() {
+  var circle = document.getElementById('center-circle');
+  circle.classList.remove('guessing-mode');
+  circle.onclick = function() { openGuessModal(); };
+  
+  // Hide hints panel
+  document.getElementById('hints-panel').classList.remove('show');
+  
+  // Show game buttons again (or hide if solved)
+  document.getElementById('game-buttons').style.display = '';
+}
+
+function revealThemeHint(el, theme, meaning, idx) {
+  if (el.classList.contains('revealed')) return;
+  
+  revealedHints.push(theme);
+  el.classList.add('revealed');
+  el.innerHTML = '<span class="theme-hint-label" style="color:' + currentPuzzle.colors[idx] + '">' + theme + ':</span><span class="theme-hint-text">"' + meaning + '"</span>';
+  el.onclick = null;
+}
+
+// Calculate puzzle score - center word is king, moves are minor
+function calculateScore(moveCount, hintCount, gaveUp) {
+  var par = optimalMoves || 4;
+  var score = 1000;
+  
+  // Center word scoring (the main event - worth up to 300 pts)
+  if (hintCount === 0) {
+    score += 300; // No hints - brilliant insight (~25% of players)
+  } else if (hintCount === 1) {
+    score += 150; // One hint - still impressive
+  } else if (hintCount === 2) {
+    score += 50; // Two hints - decent
+  } else if (hintCount === 3) {
+    // Three hints - no modifier
+  } else if (hintCount >= 4) {
+    score -= 100; // All hints used
+  }
+  
+  // Ring stage scoring (minor - moves relative to par)
+  var moveDiff = moveCount - par;
+  if (moveDiff <= 0) {
+    score += 50; // At or under par - nice bonus
+  } else if (moveDiff <= 3) {
+    // 1-3 over par - no modifier (casual play is fine)
+  } else {
+    score -= 50; // 4+ over par - a bit sloppy
+  }
+  
+  // Gave up penalty
+  if (gaveUp) {
+    score -= 400;
+  }
+  
+  return score;
+}
+
+// Get score label and class
+function getScoreLabel(score) {
+  if (score >= 1250) {
+    return { text: '⚡ Brilliant', className: 'brilliant' }; // No hints
+  } else if (score >= 1100) {
+    return { text: '🎯 Sharp', className: 'sharp' }; // 1 hint
+  } else if (score >= 1025) {
+    return { text: '✓ Solid', className: 'solid' }; // 2 hints
+  } else if (score >= 950) {
+    return { text: '💪 Steady', className: 'steady' }; // 3 hints
+  } else if (score >= 800) {
+    return { text: '🧩 Pieced', className: 'pieced' }; // 4 hints
+  } else {
+    return { text: '👀 Revealed', className: 'revealed' }; // Gave up
+  }
+}
+
+// Create score display HTML
+function createScoreDisplay(moveCount, hintCount, gaveUp) {
+  var score = calculateScore(moveCount, hintCount, gaveUp);
+  var label = getScoreLabel(score);
+  
+  var div = document.createElement('div');
+  div.className = 'score-display';
+  div.innerHTML = '<span class="score-badge ' + label.className + '">' + label.text + '</span>' +
+    '<span class="score-number">' + score + ' pts</span>' +
+    '<span class="score-breakdown">' + moveCount + ' moves • ' + hintCount + ' hint' + (hintCount !== 1 ? 's' : '') + '</span>';
+  
+  return div;
+}
+
+function showCenterPanelRevealed() {
+  document.getElementById('center-word-display').textContent = currentPuzzle.centerWord;
+  showCenterWordNote();
+  var panelList = document.getElementById('center-panel-list');
+  panelList.innerHTML = '';
+  
+  // Add score display (gave up = true)
+  var scoreDisplay = createScoreDisplay(moves, revealedHints.length, true);
+  panelList.appendChild(scoreDisplay);
+  
+  for (var theme in currentPuzzle.centerExplanations) {
+    var meaning = currentPuzzle.centerExplanations[theme];
+    var item = document.createElement('div');
+    item.className = 'center-panel-item';
+    item.innerHTML = '<span class="center-panel-theme">' + theme + '</span><span class="center-panel-meaning">' + meaning + '</span>';
+    panelList.appendChild(item);
+  }
+  document.getElementById('center-panel').classList.add('show');
+  
+  setTimeout(openRatingModal, 1500);
+}
+
+function addPreviewApproveButton(panelList) {
+  if (!isTestPreviewMode || !previewPuzzle) return;
+  var approveDiv = document.createElement('div');
+  approveDiv.style.cssText = 'text-align: center; margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.15);';
+  approveDiv.innerHTML = '<button id="panel-approve-btn" onclick="approvePreviewPuzzle()" style="background: linear-gradient(135deg, #22c55e, #16a34a); color: white; border: none; padding: 14px 32px; border-radius: 10px; font-size: 1.1rem; font-weight: 700; cursor: pointer; width: 100%; letter-spacing: 0.5px;">Approve & Save to Database</button>' +
+    '<div id="panel-approve-hint" style="color: #94a3b8; font-size: 0.8rem; margin-top: 8px;">Saves this puzzle to puzzle_db.js</div>';
+  panelList.appendChild(approveDiv);
+}
+
+function showCenterPanel(guessCount) {
+  document.getElementById('center-word-display').textContent = currentPuzzle.centerWord;
+  showCenterWordNote();
+  var panelList = document.getElementById('center-panel-list');
+  panelList.innerHTML = '';
+  
+  var scoreDisplay = createScoreDisplay(moves, revealedHints.length, false);
+  panelList.appendChild(scoreDisplay);
+  
+  for (var theme in currentPuzzle.centerExplanations) {
+    var meaning = currentPuzzle.centerExplanations[theme];
+    var item = document.createElement('div');
+    item.className = 'center-panel-item';
+    item.innerHTML = '<span class="center-panel-theme">' + theme + '</span><span class="center-panel-meaning">' + meaning + '</span>';
+    panelList.appendChild(item);
+  }
+  addPreviewApproveButton(panelList);
+  document.getElementById('center-panel').classList.add('show');
+  
+  setTimeout(openRatingModal, 1500);
+}
+
+function showCenterPanelFailure() {
+  document.getElementById('center-word-display').textContent = currentPuzzle.centerWord;
+  showCenterWordNote();
+  var panelList = document.getElementById('center-panel-list');
+  panelList.innerHTML = '';
+  
+  var scoreDisplay = createScoreDisplay(moves, revealedHints.length, true);
+  panelList.appendChild(scoreDisplay);
+  
+  for (var theme in currentPuzzle.centerExplanations) {
+    var meaning = currentPuzzle.centerExplanations[theme];
+    var item = document.createElement('div');
+    item.className = 'center-panel-item';
+    item.innerHTML = '<span class="center-panel-theme">' + theme + '</span><span class="center-panel-meaning">' + meaning + '</span>';
+    panelList.appendChild(item);
+  }
+  addPreviewApproveButton(panelList);
+  document.getElementById('center-panel').classList.add('show');
+  
+  setTimeout(openRatingModal, 1500);
+}
+
+function solve() {
+  for (var pos = 0; pos < 8; pos++) grid[pos] = currentPuzzle.solution[pos];
+  renderGrid();
+  checkGroups();
+}
+
+function startPlaying() {
+  // Check if user wants to skip welcome in future
+  if (document.getElementById('skip-welcome-checkbox').checked) {
+    localStorage.setItem('associology-skip-welcome', 'true');
+  }
+  document.getElementById('welcome-overlay').classList.add('hidden');
+  document.getElementById('welcome-overlay').style.display = 'none';
+  document.getElementById('game-content').style.visibility = 'visible';
+  
+  var startIdx = PUZZLES.findIndex(function(p) { return p.id === 1; });
+  if (startIdx >= 0) {
+    loadPuzzle(startIdx);
+  } else if (PUZZLES.length > 0) {
+    loadPuzzle(0);
+  }
+  
+  if (!currentUser && window.location.protocol !== 'file:' && !isCollectionMode) {
+    setTimeout(function() {
+      openAuthModal(true);
+    }, 100);
+  }
+}
+
+// Initialize welcome board ring
+function initWelcomeBoard() {
+  var puzzle = PUZZLES.find(function(p) { return p.id === 1; }) || PUZZLES[0]; // Use Crowned Heads
+  var welcomeSlices = document.getElementById('welcome-slices');
+  var welcomeLabels = document.getElementById('welcome-labels');
+  var welcomeDefs = document.getElementById('welcome-defs');
+  var welcomeBoard = document.getElementById('welcome-board');
+  
+  // Draw slices using same function as game
+  var sliceAngles = [270, 0, 90, 180];
+  for (var i = 0; i < sliceAngles.length; i++) {
+    welcomeSlices.appendChild(drawSlice(sliceAngles[i], sliceAngles[i] + 90, puzzle.colors[i]));
+  }
+  
+  // Draw labels using same function as game
+  var labelAngles = [315, 45, 135, 225];
+  for (var i = 0; i < labelAngles.length; i++) {
+    var result = drawLabel(labelAngles[i], puzzle.themes[i], "welcome-theme-" + i);
+    welcomeDefs.appendChild(result.path);
+    welcomeLabels.appendChild(result.text);
+  }
+  
+  // Add word chips - same positions as game
+  var positions = {
+    0: { angle: 0, radius: 0.65 },
+    1: { angle: 45, radius: 0.58 },
+    2: { angle: 90, radius: 0.65 },
+    3: { angle: 135, radius: 0.58 },
+    4: { angle: 180, radius: 0.65 },
+    5: { angle: 225, radius: 0.58 },
+    6: { angle: 270, radius: 0.65 },
+    7: { angle: 315, radius: 0.58 }
+  };
+  
+  function polarToPercent(angleDeg, radiusFrac) {
+    var rad = (angleDeg - 90) * Math.PI / 180;
+    var x = 50 + 50 * radiusFrac * Math.cos(rad);
+    var y = 50 + 50 * radiusFrac * Math.sin(rad);
+    return { x: x, y: y };
+  }
+  
+  // Shuffle words for welcome screen
+  var words = [];
+  for (var i = 0; i < 8; i++) {
+    words.push(puzzle.solution[i]);
+  }
+  // Fisher-Yates shuffle
+  for (var i = words.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var temp = words[i];
+    words[i] = words[j];
+    words[j] = temp;
+  }
+  
+  for (var pos = 0; pos < 8; pos++) {
+    var cfg = positions[pos];
+    var coords = polarToPercent(cfg.angle, cfg.radius);
+    var drop = document.createElement('div');
+    drop.className = 'welcome-drop';
+    drop.style.left = coords.x + '%';
+    drop.style.top = coords.y + '%';
+    drop.textContent = words[pos];
+    welcomeBoard.appendChild(drop);
+  }
+}
+
+// Clear old localStorage key if present
+localStorage.removeItem('associology-welcomed');
+
+// Skip welcome check moved to after login check - see checkLoggedIn()
+
+// Initialize welcome board
+initWelcomeBoard();
+
+// Store original puzzles and filtered puzzles
+var allPuzzlesOriginal = [...PUZZLES];
+var hiddenPuzzleIds = new Set();
+
+// Initialize the game after loading hidden puzzle list
+async function initializeGame() {
+  // Fetch generated puzzles from database and merge with static puzzles
+  try {
+    var genRes = await fetch('/api/generated-puzzles');
+    if (genRes.ok) {
+      var generatedPuzzles = await genRes.json();
+      var existingIds = new Set(allPuzzlesOriginal.map(function(p) { return p.id; }));
+      generatedPuzzles.forEach(function(p) {
+        if (!existingIds.has(p.id)) {
+          allPuzzlesOriginal.push(p);
+          existingIds.add(p.id);
+        }
+      });
+      allPuzzlesOriginal.sort(function(a, b) { return a.id - b.id; });
+      console.log('[DB] Loaded ' + generatedPuzzles.length + ' puzzles from database');
+    }
+  } catch (err) {
+    console.log('[DB] Could not load generated puzzles:', err);
+  }
+
+  // Fetch hidden puzzles (skip in preview mode to show all puzzles)
+  if (!isPreviewMode()) {
+    try {
+      var res = await fetch('/api/puzzles/visible');
+      if (res.ok) {
+        var data = await res.json();
+        hiddenPuzzleIds = new Set(data.hiddenIds || []);
+        
+        // Filter out hidden puzzles from PUZZLES array
+        var filteredPuzzles = allPuzzlesOriginal.filter(function(p) {
+          return !hiddenPuzzleIds.has(p.id);
+        });
+        
+        // Replace PUZZLES with filtered version
+        PUZZLES.length = 0;
+        filteredPuzzles.forEach(function(p) { PUZZLES.push(p); });
+        
+        console.log('[Curation] Loaded ' + hiddenPuzzleIds.size + ' hidden puzzles, showing ' + PUZZLES.length);
+      }
+    } catch (err) {
+      console.log('[Curation] Could not load hidden puzzles, showing all');
+    }
+  } else {
+    // In preview mode, use all puzzles including generated ones
+    PUZZLES.length = 0;
+    allPuzzlesOriginal.forEach(function(p) { PUZZLES.push(p); });
+  }
+  
+  // Collection mode - filter to only collection puzzles
+  if (isCollectionMode) {
+    var collectionSlug = new URLSearchParams(window.location.search).get('collection');
+    try {
+      var collRes = await fetch('/api/collections/' + encodeURIComponent(collectionSlug));
+      if (collRes.ok) {
+        var collection = await collRes.json();
+        var collectionPuzzleIds = new Set(collection.puzzleIds);
+        var collectionPuzzles = allPuzzlesOriginal.filter(function(p) {
+          return collectionPuzzleIds.has(p.id);
+        });
+        collectionPuzzles.sort(function(a, b) {
+          return collection.puzzleIds.indexOf(a.id) - collection.puzzleIds.indexOf(b.id);
+        });
+        PUZZLES.length = 0;
+        collectionPuzzles.forEach(function(p) { PUZZLES.push(p); });
+        console.log('[Collection] Loaded "' + collection.name + '" with ' + PUZZLES.length + ' puzzles');
+      } else {
+        console.log('[Collection] Collection "' + collectionSlug + '" not found');
+      }
+    } catch (err) {
+      console.log('[Collection] Error loading collection:', err);
+    }
+  }
+
+  // Add preview puzzle at the start if in test preview mode
+  if (isTestPreviewMode && previewPuzzle) {
+    PUZZLES.unshift(previewPuzzle);
+    console.log('[Preview Mode] Added test puzzle to front of array:', previewPuzzle.title);
+  }
+  
+  // Update puzzle count on welcome screen
+  document.querySelector('.welcome-footer span:last-child').textContent = PUZZLES.length + ' puzzles';
+  
+  
+  // If welcome mode, don't load any puzzle yet
+  if (new URLSearchParams(window.location.search).get('welcome') === '1') {
+    return;
+  }
+
+  // Wait for auth check to complete before deciding which puzzle to load
+  await window._authReady;
+  
+  // Check URL for specific puzzle first
+  var urlPuzzleIdx = getPuzzleFromURL();
+  
+  // Priority: URL parameter > Preview puzzle > Draft puzzle > Editing puzzle > returning player progress > puzzle 1
+  var startIdx;
+  if (urlPuzzleIdx !== null) {
+    startIdx = urlPuzzleIdx;
+    if (new URLSearchParams(window.location.search).get('from') === 'dashboard') {
+      var banner = document.createElement('div');
+      banner.id = 'dashboard-return-banner';
+      banner.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;background:#667eea;color:#fff;text-align:center;padding:10px 16px;font-size:14px;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:12px;';
+      banner.innerHTML = '<span>Reviewing puzzle from Dashboard</span><a href="/dashboard" style="color:#fff;background:rgba(255,255,255,0.2);padding:5px 14px;border-radius:6px;text-decoration:none;font-weight:600;">← Back to Dashboard</a>';
+      document.body.appendChild(banner);
+      document.body.style.paddingTop = '42px';
+    }
+  } else if (isTestPreviewMode && previewPuzzle) {
+    // Preview puzzle from Generate tab (only if no URL puzzle specified)
+    startIdx = 0;
+    console.log('[Preview Mode] Auto-loading generated puzzle for testing:', previewPuzzle.title);
+  } else if (typeof DRAFT_PUZZLE !== 'undefined' && DRAFT_PUZZLE !== null) {
+    // Draft puzzle is always last in array - jump straight to it for testing
+    startIdx = PUZZLES.length - 1;
+    console.log('[Draft Mode] Auto-loading draft puzzle for testing');
+  } else if (typeof EDITING_PUZZLE_ID !== 'undefined' && EDITING_PUZZLE_ID !== null) {
+    // Jump to a specific puzzle being edited (search all puzzles, not just visible ones)
+    var editIdx = allPuzzlesOriginal.findIndex(function(p) { return p.id === EDITING_PUZZLE_ID; });
+    if (editIdx !== -1) {
+      // Temporarily add the puzzle to PUZZLES if it's hidden
+      var editPuzzle = allPuzzlesOriginal[editIdx];
+      var visibleIdx = PUZZLES.findIndex(function(p) { return p.id === EDITING_PUZZLE_ID; });
+      if (visibleIdx === -1) {
+        PUZZLES.push(editPuzzle);
+        visibleIdx = PUZZLES.length - 1;
+      }
+      startIdx = visibleIdx;
+      console.log('[Edit Mode] Auto-loading puzzle #' + EDITING_PUZZLE_ID + ' for editing');
+    } else {
+      startIdx = 0;
+    }
+  } else if (window._authLastPuzzleId) {
+    var authIdx = PUZZLES.findIndex(function(p) { return p.id === window._authLastPuzzleId; });
+    startIdx = authIdx >= 0 ? authIdx : getFirstUnsolvedIdx();
+  } else if (getSolvedCount() > 0) {
+    startIdx = getFirstUnsolvedIdx();
+  } else {
+    startIdx = 0;
+  }
+  
+  // Safety check: ensure startIdx is valid
+  if (startIdx === undefined || startIdx < 0 || startIdx >= PUZZLES.length) {
+    startIdx = 0;
+  }
+  
+  if (PUZZLES.length > 0) {
+    loadPuzzle(startIdx);
+  } else {
+    console.log('[Error] No puzzles available');
+  }
+}
+
+// Start the game
+initializeGame();
+</script>
+</body>
+</html>
